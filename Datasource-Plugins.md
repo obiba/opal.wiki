@@ -34,9 +34,33 @@ This feature requires some major architectural changes in Opal:
 
 ### Service Provider Interface
 
-These datasource plugins will not provide a datasource instance: it will provide a datasource factory that will expect optional user parameters and/or plugin static paramaters to make a new magma datasource instance. The plugin will also specify what is the expected usage of the datasources: import, export, meta-data only.
+These datasource plugins will not provide a datasource instance: it will provide a datasource factory that will expect optional user parameters and/or plugin static paramaters to make a new magma datasource instance. The plugin will also specify what is the expected usage of the datasource to instantiate: import or export.
 
- 
+#### Import Scenario
+
+The importation workflow using the GWT UI will be:
+
+* opal ui gets from the core the list of available datasource plugin names (identifier and human friendly name) supporting the importation usage
+* user selects a pluggable datasource to import from
+* opal ui gets from the core the JSON schema form definition for ``import`` usage
+* opal ui builds the form and capture/validate the user parameters
+* user enters parameters
+* opal ui creates a transient datasource based on plugin name, usage and parameters
+* opal ui triggers an importation task based on the transient datasource
+* opal core disposes the transient datasource after importation task is over
+
+#### Export Scenario
+
+The exportation scenario using the GWT UI will be:
+
+* opal ui gets from the core the list of available datasource plugin names supporting the exportation usage
+* user selects a pluggable datasource to export to
+* opal ui gets from the core the JSON schema form definition for ``export`` usage
+* opal ui builds the form and capture/validate the user parameters
+* user enters parameters
+* opal ui creates a transient datasource based on plugin name, usage and parameters
+* opal ui triggers an exportation task based on the transient datasource
+* opal core disposes the transient datasource after exportation task is over
 
 ### Domain
 
