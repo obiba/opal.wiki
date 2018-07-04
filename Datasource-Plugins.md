@@ -66,6 +66,14 @@ The exportation scenario using the GWT UI will be:
 
 Currently there are specific DTOs for each type of datasource. Some generic pluggable datasource DTOs will be defined for carrying the datasource parameters form specification (JSON schema-form based, translatable) and the user entries.
 
+#### Datasource Service DTO
+
+This DTO will report:
+
+* the datasource service identifier
+* the datasource service human readable name
+* the (usage specific) JSON schema form (as a payload string) so that UI can capture user parameters 
+
 #### Plugin Datasource Factory DTO
 
 This DTO will be an extension of the [DatasourceFactoryDto](https://github.com/obiba/opal/blob/master/opal-web-model/src/main/protobuf/Magma.proto#L17). It will carry the following information:
@@ -81,7 +89,7 @@ Additional web services will provide datasource services availability to allow t
 
 | Resource                                                   | Description         |
 | ---------------------------------------------------------- | ------------------- |
-| GET /project/<p>/datasource-services?usage=[import\|export] | Get the list of datasource services that can be used when importing or exporting project's (meta)data |
+| GET /project/<p>/datasource-services?usage=[import\|export] | Get the list of datasource service DTOs that can be used when importing or exporting project's (meta)data |
 
 ### UI Mockups
 
