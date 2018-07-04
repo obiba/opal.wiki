@@ -87,8 +87,8 @@ The web services for transient datasource creation, importation and exportation 
 
 Additional web services will provide datasource services availability to allow the user to make its source/destination choice at import/export time. These REST resources will be available through the project web services, to anticipate a project restricted setup.
 
-| Resource                                                   | Description         |
-| ---------------------------------------------------------- | ------------------- |
+| Resource                                                      | Description         |
+| ------------------------------------------------------------- | ------------------- |
 | `GET /project/<p>/datasource-services?usage=[import\|export]` | Get the list of datasource service DTOs that can be used when importing or exporting project's (meta)data |
 
 ### UI Mockups
