@@ -75,7 +75,12 @@ This DTO will be an extension of the [DatasourceFactoryDto](https://github.com/o
 
 ### Web Services
 
+The web services for transient datasource creation, importation and exportation tasks submissions already exists and can be used as-is.
+
+Additional web services will provide datasource services availability to allow the user to make its source/destination choice at import/export time.
+
 ### UI Mockups
+
 
 
 ## Test/Demo Plan
