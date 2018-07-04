@@ -42,7 +42,7 @@ The importation workflow using the GWT UI will be:
 
 * opal ui gets from the core the list of available datasource plugin names (identifier and human friendly name) supporting the importation usage
 * user selects a pluggable datasource to import from
-* opal ui gets from the core the JSON schema form definition for ``import`` usage
+* opal ui gets from the core the JSON schema form definition for `import` usage
 * opal ui builds the form and capture/validate the user parameters
 * user enters parameters
 * opal ui creates a transient datasource based on plugin name, usage and parameters
@@ -55,7 +55,7 @@ The exportation scenario using the GWT UI will be:
 
 * opal ui gets from the core the list of available datasource plugin names supporting the exportation usage
 * user selects a pluggable datasource to export to
-* opal ui gets from the core the JSON schema form definition for ``export`` usage
+* opal ui gets from the core the JSON schema form definition for `export` usage
 * opal ui builds the form and capture/validate the user parameters
 * user enters parameters
 * opal ui creates a transient datasource based on plugin name, usage and parameters
@@ -89,7 +89,7 @@ Additional web services will provide datasource services availability to allow t
 
 | Resource                                                   | Description         |
 | ---------------------------------------------------------- | ------------------- |
-| GET /project/<p>/datasource-services?usage=[import\|export] | Get the list of datasource service DTOs that can be used when importing or exporting project's (meta)data |
+| `GET /project/<p>/datasource-services?usage=[import\|export]` | Get the list of datasource service DTOs that can be used when importing or exporting project's (meta)data |
 
 ### UI Mockups
 
@@ -97,9 +97,8 @@ Additional web services will provide datasource services availability to allow t
 
 ## Test/Demo Plan
 
-*How can the feature be tested or demonstrated. It is important to describe this in fairly great details so anyone can perform the demo or test.*
+Demonstration will be based on a [REDCap](https://www.project-redcap.org/) datasource plugin (to be developed).
 
 ## Unresolved Issues
 
-*This should highlight any issues that should be addressed in further specifications, and not problems with the specification itself; since any
-specification with problems cannot be approved.*
+Move the [LimeSurvey](https://www.limesurvey.org/) datasource out of Magma library and make it a pluggable datasource (opal upgrade task to be implemented).
