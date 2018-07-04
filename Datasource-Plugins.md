@@ -99,7 +99,7 @@ Additional web services will provide datasource services availability to allow t
 
 ### Test
 
-An example datasource plugin based on an existing Magma datasource could be developed for test purposes, showing the different JSON schema form possibilities.
+An [example datasource plugin](https://github.com/obiba/datasource-example) based on an existing Magma datasource could be developed for test purposes, showing the different JSON schema form possibilities.
 
 ### Demonstration
 
