@@ -1,3 +1,5 @@
+> status: in progress
+
 ## Summary
 
 The purpose of this specification is to describe the changes to apply to Opal so that it can handle the addition of datasource plugins, i.e. plugins that:
@@ -25,6 +27,7 @@ opal-spi, opal-core
 
 This feature requires some major architectural changes in Opal:
 
+* definition a magma datasource plugin Service Provider Interface (SPI)
 * magma datasources can be discovered at runtime (opal start phase) by inspecting plugins,
 * these pluggable datasources specify how to collect datasource parameters (remote server URL, file path, user credentials etc.) with their validation (file extension etc.) and the associated translation,
 * the dtos, web services and ui will handle these parameter specification.
