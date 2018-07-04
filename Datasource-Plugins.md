@@ -97,6 +97,12 @@ Additional web services will provide datasource services availability to allow t
 
 ## Test/Demo Plan
 
+### Test
+
+An example datasource plugin based on an existing Magma datasource could be developed for test purposes, showing the different JSON schema form possibilities.
+
+### Demonstration
+
 Demonstration will be based on a [REDCap](https://www.project-redcap.org/) datasource plugin (to be developed).
 
 ## Unresolved Issues
