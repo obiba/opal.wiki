@@ -32,6 +32,12 @@ This feature requires some major architectural changes in Opal:
 * these pluggable datasources specify how to collect datasource parameters (remote server URL, file path, user credentials etc.) with their validation (file extension etc.) and the associated translation,
 * the dtos, web services and ui will handle these parameter specification.
 
+### Service Provider Interface
+
+These datasource plugins will not provide a datasource instance: it will provide a datasource factory that will expect optional user parameters and/or plugin static paramaters to make a new magma datasource instance. The plugin will also specify what is the expected usage of the datasources: import, export, meta-data only.
+
+ 
+
 ### Domain
 
 Currently there are specific DTOs for each type of datasource. Some generic pluggable datasource DTOs will be defined for carrying the datasource parameters form specification (JSON schema-form based, translatable) and the user entries.
