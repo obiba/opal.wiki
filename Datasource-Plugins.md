@@ -1,5 +1,3 @@
-> status: in progress
-
 ## Summary
 
 The purpose of this specification is to describe the changes to apply to Opal so that it can handle the addition of datasource plugins, i.e. plugins that:
