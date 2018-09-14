@@ -1,6 +1,6 @@
 ## Summary
 
-The objective is to integrate an analysis mechanism that will run different tests, reporting a status for each of them with a meaningful comment. The mechanism will be analysis independent and analysis routines will be available through a plugin mechanism.
+The objective is to integrate an analysis mechanism that will run different tests, will report a status for each of them with a meaningful comment. The mechanism provided by opal will be analysis independent and analysis routines will be provided by plugins. A generic analysis plugin will be based on Github repo (routines will be downloaded from Github, repositories are configurable). 
 
 ## Rational
 
