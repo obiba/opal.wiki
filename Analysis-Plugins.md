@@ -4,8 +4,7 @@ The objective is to integrate an analysis mechanism that will run different test
 
 ## Rational
 
-*This should cover the why: why is this change being proposed or feature being implemented. This should not simply state "because the user
-wants it". If it's a user requirement, it should describe the user's rationale.*
+Improve the data quality by reusing and sharing data quality inspection routines.
 
 ## User Stories
 
