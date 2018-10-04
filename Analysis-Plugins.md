@@ -33,7 +33,7 @@ The data analysis flow will:
   * to view the previous analysis with their associated report: status, message, times and report in markdown or in pdf
   * a analysis batch (set of routines with parameters) can be saved for reuse.
 * when a analysis batch is sent:
-  * a project task is created `/project/{p}/_analyse
+  * a project task is created `/project/{prj}/_analyse`
   * a R session is created, the table (or its subset, represented by a view wrapper) is then pushed to the R session as a [tibble](https://tibble.tidyverse.org/)
   * the R analysis service is then triggered with the tibble symbol and the R session provided
   * each of the R analysis routine must return a result including: status, message, times and report in markdown or in pdf
@@ -61,8 +61,8 @@ A generic R-based analysis plugin implementation could be provided. This impleme
 | REST          | Description                                                                           |
 | ------------- | ------------------------------------------------------------------------------------- |
 | `GET /analysis-plugins` | List available analysis plugins and for each of them the analysis templates |
-| `GET /analysis-plugin/xxx` | Get a specific analysis plugin DTO |
-| `POST /project/xxx/_analyse` | Launch a analysis task (can be multiple sub-analysis, but only on one table) |
+| `GET /analysis-plugin/{plg}` | Get a specific analysis plugin DTO |
+| `POST /project/{prj}/_analyse` | Launch a analysis task (can be multiple sub-analysis, but only on one table) |
 
 
 ### UI Mockups
