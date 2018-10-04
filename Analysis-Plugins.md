@@ -22,11 +22,48 @@ Improve the data quality by reusing and sharing data quality inspection routines
 
 ## Design and Implementation Plan
 
-*This section should describe a plan of action (the "how") to implement the changes discussed.*
+Despite Opal only support R as data processing backend, it would be good to have an data processing engine independent analysis plugin definition. Then a R specific SPI will be designed.
+
+The data analysis flow will:
+
+* on startup, opal discovers the `opal-analysis` plugins and makes them available in the UI (list of plugins with their associated schema form) 
+* user goes to a table page where he/she can find a new tab called "Analysis"
+* the "Analysis" tab offers:
+  * to prepare an analysis by selecting a routine, settings its parameters and specifying (option) the subset of the table on which the routine is to be executed
+  * to view the previous analysis with their associated report: status, message, times and report in markdown or in pdf
+  * a analysis batch (set of routines with parameters) can be saved for reuse.
+* when a analysis batch is sent:
+  * a project task is created `/project/{p}/_analyse
+  * a R session is created, the table (or its subset, represented by a view wrapper) is then pushed to the R session as a [tibble](https://tibble.tidyverse.org/)
+  * the R analysis service is then triggered with the tibble symbol and the R session provided
+  * each of the R analysis routine must return a result including: status, message, times and report in markdown or in pdf
+  * the user can follow the progress of the analysis batch in the "Tasks" tab
 
 ### Domain
 
+#### Analysis SPI
+
+The analysis SPI (and its R specific version) will define:
+
+* `AnalysisTemplate` that describes the analysis routine (name, title, description (markdown), JSON schema form)
+* `Analysis` represents an instance of an analysis request, with a name, associated template name, and parameters
+* `AnalysisResult` reports the results of an `Analysis` (timestamps, status, output message, report location)
+
+#### Analysis plugin implementations
+
+The data analysis plugin implementations will have access to the convenient classes that allows to perform R operations from Opal (R script, data assignment, file transfers).
+
+A generic R-based analysis plugin implementation could be provided. This implementation could download R routines from one or more github repositories (file layout would follow some naming conventions). This way the same plugin (configured in the opal plugin management page) could propose a set of analysis that is extensible. 
+
+
 ### Web Services
+
+| REST          | Description                                                                           |
+| ------------- | ------------------------------------------------------------------------------------- |
+| `GET /analysis-plugins` | List available analysis plugins and for each of them the analysis templates |
+| `GET /analysis-plugin/xxx` | Get a specific analysis plugin DTO |
+| `POST /project/xxx/_analyse` | Launch a analysis task (can be multiple sub-analysis, but only on one table) |
+
 
 ### UI Mockups
 
