@@ -6,6 +6,12 @@ The objective is to integrate an analysis mechanism that will run different test
 
 Improve the data quality by reusing and sharing data quality inspection routines.
 
+## References
+
+* [Square2 – A Web Application for Data Monitoring in Epidemiological and Clinical Studies](http://ebooks.iospress.nl/publication/46401)
+* [Outlier Treatment with R](http://r-statistics.co/Outlier-Treatment-With-R.html)
+* [dlookr package](https://cran.r-project.org/web/packages/dlookr/)
+
 ## User Stories
 
 *Describe simply who is doing what and how to obtain the result.*
@@ -18,7 +24,9 @@ Improve the data quality by reusing and sharing data quality inspection routines
 
 ## Scope
 
-*Affected technical material.*
+* Plugin
+* GWT UI
+* R server
 
 ## Design and Implementation Plan
 
@@ -67,11 +75,6 @@ A generic R-based analysis plugin implementation could be provided. This impleme
 
 ### UI Mockups
 
-## References
-
-* [Square2 – A Web Application for Data Monitoring in Epidemiological and Clinical Studies](http://ebooks.iospress.nl/publication/46401)
-* [Outlier Treatment with R](http://r-statistics.co/Outlier-Treatment-With-R.html)
-* [dlookr package](https://cran.r-project.org/web/packages/dlookr/)
 
 ## Test/Demo Plan
 
