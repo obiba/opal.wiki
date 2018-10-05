@@ -69,7 +69,9 @@ A generic R-based analysis plugin implementation could be provided. This impleme
 
 ## References
 
-[Square2 – A Web Application for Data Monitoring in Epidemiological and Clinical Studies](http://ebooks.iospress.nl/publication/46401)
+* [Square2 – A Web Application for Data Monitoring in Epidemiological and Clinical Studies](http://ebooks.iospress.nl/publication/46401)
+* [Outlier Treatment with R](http://r-statistics.co/Outlier-Treatment-With-R.html)
+* [dlookr package](https://cran.r-project.org/web/packages/dlookr/)
 
 ## Test/Demo Plan
 
