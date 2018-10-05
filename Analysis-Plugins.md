@@ -67,6 +67,10 @@ A generic R-based analysis plugin implementation could be provided. This impleme
 
 ### UI Mockups
 
+## References
+
+[Square2 – A Web Application for Data Monitoring in Epidemiological and Clinical Studies](http://ebooks.iospress.nl/publication/46401)
+
 ## Test/Demo Plan
 
 *How can the feature be tested or demonstrated. It is important to describe this in fairly great details so anyone can perform the demo or test.*
