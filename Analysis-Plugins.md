@@ -76,6 +76,11 @@ A generic R-based analysis plugin implementation could be provided. This impleme
 
 ### UI Mockups
 
+#### Analyses Tab
+
+
+#### New Analysis Dialog
+
 
 ## Test/Demo Plan
 
