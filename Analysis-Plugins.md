@@ -1,6 +1,6 @@
 ## Summary
 
-The objective is to integrate an analysis mechanism that will run different tests, will report a status for each of them with a meaningful comment. The mechanism provided by opal will be analysis independent and analysis routines will be provided by plugins. A generic analysis plugin will be based on Github repo (routines will be downloaded from Github, repositories are configurable). 
+The objective is to integrate an analysis mechanism that will run different tests, will report a status for each of them with a meaningful comment. The mechanism provided by opal will be analysis independent and analysis routines will be provided by plugins. A generic analysis plugin will be based on Github repo (routines will be downloaded from Github, repositories are configurable).
 
 ## Rational
 
@@ -35,7 +35,7 @@ Despite Opal only support R as data processing backend, it would be good to have
 
 The data analysis flow will:
 
-* on startup, opal discovers the `opal-analysis` plugins and makes them available in the UI (list of plugins with their associated schema form) 
+* on startup, opal discovers the `opal-analysis` plugins and makes them available in the UI (list of plugins with their associated schema form)
 * user goes to a table page where he/she can find a new tab called "Analysis"
 * the "Analysis" tab offers:
   * to prepare an analysis by selecting a routine, settings its parameters and specifying (option) the subset of the table on which the routine is to be executed
@@ -62,7 +62,7 @@ The analysis SPI (and its R specific version) will define:
 
 The data analysis plugin implementations will have access to the convenient classes that allows to perform R operations from Opal (R script, data assignment, file transfers).
 
-A generic R-based analysis plugin implementation could be provided. This implementation could download R routines from one or more github repositories (file layout would follow some naming conventions). This way the same plugin (configured in the opal plugin management page) could propose a set of analysis that is extensible. 
+A generic R-based analysis plugin implementation could be provided. This implementation could download R routines from one or more github repositories (file layout would follow some naming conventions). This way the same plugin (configured in the opal plugin management page) could propose a set of analysis that is extensible.
 
 
 ### Web Services
@@ -78,9 +78,11 @@ A generic R-based analysis plugin implementation could be provided. This impleme
 
 #### Analyses Tab
 
+[[/images/analyses-list.png|Analyses list]]
 
 #### New Analysis Dialog
 
+[[/images/new-analysis.png|New analysis]]
 
 ## Test/Demo Plan
 
