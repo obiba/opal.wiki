@@ -45,7 +45,7 @@ The data analysis flow will:
   * a project task is created `/project/{prj}/_analyse`
   * a R session is created, the table (or its subset, represented by a view wrapper) is then pushed to the R session as a [tibble](https://tibble.tidyverse.org/)
   * the R analysis service is then triggered with the tibble symbol and the R session provided
-  * each of the R analysis routine must return a result including: status, message, times and report in markdown or in pdf
+  * each of the R analysis routine must return a result including: status, message, times and report in markdown or in pdf. These results are persisted (data files or orientdb?)
   * the user can follow the progress of the analysis batch in the "Tasks" tab
 
 ### Domain
@@ -56,7 +56,7 @@ The analysis SPI (and its R specific version) will define:
 
 * `AnalysisTemplate` that describes the analysis routine (name, title, description (markdown), JSON schema form)
 * `Analysis` represents an instance of an analysis request, with a name, associated template name, and parameters
-* `AnalysisResult` reports the results of an `Analysis` (timestamps, status, output message, report location)
+* `AnalysisResult` reports the results of an `Analysis` (timestamps, status, output message, report location). Sometimes a single analysis has multiple parameters that leads to multiple sub-results. In this case there is a global result (if one sub-result is Failed, then global result is Failed as well) and a list of sub-results.
 
 #### Analysis plugin implementations
 
