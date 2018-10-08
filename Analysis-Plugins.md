@@ -64,7 +64,6 @@ The data analysis plugin implementations will have access to the convenient clas
 
 A generic R-based analysis plugin implementation could be provided. This implementation could download R routines from one or more github repositories (file layout would follow some naming conventions). This way the same plugin (configured in the opal plugin management page) could propose a set of analysis that is extensible.
 
-
 ### Web Services
 
 | REST                                           | Description                                                                  |
@@ -76,15 +75,38 @@ A generic R-based analysis plugin implementation could be provided. This impleme
 | `GET /project/{prj}/table/{tbl}/analyses`      | List all the recorded analyses for the table |
 | `GET /project/{prj}/table/{tbl}/analysis/{id}` | Get a specific table recorded analysis |
 
+### Permissions
+
+A user needs to have the permission to see table values in order to make analysis (pretty much like the reports).
+
+### Analyse Task
+
+The analysis is executed asynchronously by the task system.
+
 ### UI Mockups
 
 #### Analyses Tab
+
+The list is a list of `AnalysesResult`s.
+
+* on *Run*, the `analyse` task is submitted and the user is informed by a notification growl,
+* on *View*, the analysis type and parameters are displayed (same as the *New Analysis* dialog but read-only) with the details of the result,
+* on *Duplicate*, a *New Analysis* dialog is opened with the same field values,
+* on *Delete*, the analysis result is removed (and associated documents and permissions).
 
 [[/images/analyses-list.png|Analyses list]]
 
 #### New Analysis Dialog
 
+On analysis type selection, the Parameters section is rebuilt from the corresponding schemaform.
+
 [[/images/new-analysis.png|New analysis]]
+
+### Analysis Result dialog
+
+Viewing analysis result shows the analysis type and parameters and the last execution results. Depending whether there are sub-results, a Details section shows the status of each of these tests.
+
+[[/images/view-analysis.png|View analysis]]
 
 ## Test/Demo Plan
 
