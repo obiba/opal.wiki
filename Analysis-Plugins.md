@@ -81,7 +81,11 @@ A user needs to have the permission to see table values in order to make analysi
 
 ### Analyse Task
 
-The analysis is executed asynchronously by the task system.
+The analysis is executed asynchronously by the task system. See how done with the Report.
+
+### Analysis Results Persistence
+
+The analysis results are to be saved.
 
 ### UI Mockups
 
