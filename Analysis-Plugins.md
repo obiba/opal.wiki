@@ -89,6 +89,11 @@ The analysis is executed asynchronously by the task system. See how done with th
 
 The analysis results are to be saved in Opal's internal database (OrientDB). Result files, if any, are to stored separatly in the folder `OPAL_HOME/data/analyses/{id}/results/{rid}`.
 
+### Analysis Life Cycle
+
+* On Analysis deletion, all associated results shall be deleted 
+* On Table deletion, all associated analysis with their result shall be deleted
+
 ### UI Mockups
 
 #### Analyses Tab
