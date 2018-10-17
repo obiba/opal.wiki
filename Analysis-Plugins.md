@@ -74,6 +74,8 @@ A generic R-based analysis plugin implementation could be provided. This impleme
 | `GET /project/{prj}/analyses`                  | List all the recorded analyses for the project (filtered by permission) |
 | `GET /project/{prj}/table/{tbl}/analyses`      | List all the recorded analyses for the table |
 | `GET /project/{prj}/table/{tbl}/analysis/{id}` | Get a specific table recorded analysis |
+| `GET /project/{prj}/table/{tbl}/analysis/{id}/results` | Get a specific table recorded analysis results |
+| `GET /project/{prj}/table/{tbl}/analysis/{id}/result/{rid}` | Get a specific table recorded analysis result |
 
 ### Permissions
 
