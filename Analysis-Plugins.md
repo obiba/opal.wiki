@@ -87,7 +87,7 @@ The analysis is executed asynchronously by the task system. See how done with th
 
 ### Analysis Results Persistence
 
-The analysis results are to be saved.
+The analysis results are to be saved in Opal's internal database (OrientDB). Result files, if any, are to stored separatly in the folder `OPAL_HOME/data/analyses/{id}/results/{rid}`.
 
 ### UI Mockups
 
