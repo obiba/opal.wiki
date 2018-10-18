@@ -91,7 +91,7 @@ The analysis results are to be saved in Opal's internal database (OrientDB). Res
 
 ### Analysis Life Cycle
 
-* On Analysis deletion, all associated results shall be deleted 
+* On Analysis deletion, all associated results shall be deleted
 * On Table deletion, all associated analysis with their result shall be deleted
 
 ### UI Mockups
@@ -118,6 +118,10 @@ On analysis type selection, the Parameters section is rebuilt from the correspon
 Viewing analysis result shows the analysis type and parameters and the last execution results. Depending whether there are sub-results, a Details section shows the status of each of these tests.
 
 [[/images/view-analysis.png|View analysis]]
+
+Some results can have sub result items:
+
+[[/images/view2-analysis.png|View analysis]]
 
 ## Test/Demo Plan
 
