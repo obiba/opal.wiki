@@ -70,7 +70,7 @@ A generic R-based analysis plugin implementation could be provided. This impleme
 | ---------------------------------------------- | ---------------------------------------------------------------------------- |
 | `GET /analysis-plugins`                        | List available analysis plugins and for each of them the analysis templates  |
 | `GET /analysis-plugin/{plg}`                   | Get a specific analysis plugin DTO |
-| `POST /project/{prj}/_analyse`                 | Launch a analysis task (can be multiple sub-analysis, but only on one table) |
+| `POST /project/{prj}/commands/_analyse`                 | Launch a analysis task (can be multiple sub-analysis, but only on one table) |
 | `GET /project/{prj}/analyses`                  | List all the recorded analyses for the project (filtered by permission) |
 | `GET /project/{prj}/table/{tbl}/analyses`      | List all the recorded analyses for the table |
 | `GET /project/{prj}/table/{tbl}/analysis/{id}` | Get a specific table recorded analysis |
