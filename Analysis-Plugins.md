@@ -40,8 +40,8 @@ The data analysis flow will:
 * the "Analysis" tab offers:
   * to prepare an analysis by selecting a routine, settings its parameters and specifying (option) the subset of the table on which the routine is to be executed
   * to view the previous analysis with their associated report: status, message, times and report in markdown or in pdf
-  * a analysis batch (set of routines with parameters) can be saved for reuse.
-* when a analysis batch is sent:
+  * an analysis batch (set of routines with parameters) can be saved for reuse.
+* when an analysis batch is sent:
   * a project task is created `/project/{prj}/_analyse`
   * a R session is created, the table (or its subset, represented by a view wrapper) is then pushed to the R session as a [tibble](https://tibble.tidyverse.org/)
   * the R analysis service is then triggered with the tibble symbol and the R session provided
