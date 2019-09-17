@@ -8,10 +8,11 @@ To address these needs, the concept of a "reference to a resource" is introduced
 
 There is already a standard for describing the reference to a resource: [Uniform Resource Locator](https://en.wikipedia.org/wiki/URL), URL. This standard is flexible and robust enough (the Web is based on that) to define either a data or service resource location.
 
-## Rational
+This will make Opal more generic, from a data repository to a data hub.
 
-*This should cover the why: why is this change being proposed or feature being implemented. This should not simply state "because the user
-wants it". If it's a user requirement, it should describe the user's rationale.*
+## Rationale
+
+Being able to access big or complex datasets, without facing the limitations due to copying data into Opal and to enforcing a domain specific data model into a 2 dimensional one. The ultimate usage that is envisioned is the DataSHIELD context, where resources must be fully available on the server side (to conduct analytics) without disclosing private information to the client side.
 
 ## User Stories
 
