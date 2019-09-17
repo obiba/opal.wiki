@@ -6,10 +6,7 @@ When it comes to analyse these large data, most likely in a R/DataSHIELD environ
 
 To address these needs, the concept of a "reference to a resource" is introduced in this specification. A resource can be a dataset (e.g. a file stored in the local file system or in a file store server, a database table, etc.) or a server with some computation capabilities (e.g. execution of the `plink` command through `ssh`, connection to some secure web services, etc.).
 
-There is already a standard for describing the reference to a resource: [Uniform Resource Identifier](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) (URI). This standard is flexible and robust enough (the Web is based on that) to define either a resource location ([Uniform Resource Locator](https://en.wikipedia.org/wiki/URL), URL) or a resource within a namespace ([Uniform Resource Name](https://en.wikipedia.org/wiki/Uniform_Resource_Name), URN).
-
-
-
+There is already a standard for describing the reference to a resource: [Uniform Resource Locator](https://en.wikipedia.org/wiki/URL), URL. This standard is flexible and robust enough (the Web is based on that) to define either a data or service resource location.
 
 ## Rational
 
