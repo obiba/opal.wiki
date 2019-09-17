@@ -33,7 +33,7 @@ Opal internal database, web services and GUI.
 
 ### Domain
 
-In order to facilitate the creation of a resource URL, a form can be provided to capture the different parts of the URL in an understandable manner. The type of the form is related to the `scheme` of the URL and/or of the usage that will be done with this form.
+In order to facilitate the creation of a resource URL, a form can be provided to capture the different parts of the URL in an meaningful manner. The type of the form is related to the `scheme` of the URL and/or of the usage that will be done with this form.
 
 Examples:
 
