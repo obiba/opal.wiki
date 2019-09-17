@@ -47,7 +47,7 @@ Examples:
 | File that can be downloaded through SSH | `scp://example.org:22/path/to/the/file.csv` |
 | Application web services that can be triggered | `https://app.example.org/` |
 
-Despite it is possible to include in the URL the user info segment in the form of `user:password@host:port` it is not recommended to do this for obvious security reasons. If authentication is required for accessing a resource, the credentials will be stored aside of the URL. Then a DataSHIELD user having a restricted access to the resource, will be able to read the URL but not the associated credentials.
+Despite it is possible to include in the URL the user info segment in the form of `user:password` it is not recommended to do this for obvious security reasons. If authentication is required for accessing a resource, the credentials will be stored aside of the URL. Then a DataSHIELD user having a restricted access to the resource, will be able to read the URL but not the associated credentials.
 
 The credentials that are supported are defined by the pair: 
 
