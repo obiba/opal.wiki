@@ -33,7 +33,7 @@ Opal internal database, web services and GUI.
 
 ### Domain
 
-In order to facilitate the creation of a resource URL, a form can be provided to capture the different parts of the URL in an meaningful manner. The type of the form is related to the `scheme` of the URL and/or of the usage that will be done with this form.
+In order to facilitate the creation of a resource URL, a form can be provided to capture the different parts of the URL in a meaningful manner. The type of the form is related to the `scheme` of the URL and/or of the usage that will be done with this form.
 
 Examples:
 
@@ -48,12 +48,34 @@ Examples:
 | Application web services that can be triggered | `https://app.example.org/` |
 | File that can be downloaded from Amazon Web Services S3 file store | `aws:/bucket/path/to/the/file/object.csv` |
 
+#### Resource Interface
+
+The resource interface is rather minimalistic as it only needs to:
+
+* be uniquely identified at R/DataSHIELD assignment time,
+* be convertible into a URL,
+* have (optional) credentials when authentication applies.
+
+| Property/Function | Description |
+| ----------------- | ----------- |
+| `name`   | Unique name in the project where it is defined |
+| `credentials` | Authentication info, see *Credentials* |
+| `toURL()` | Get resource as a URL |
+
+Examples of Resource interface implementation:
+
+
+
+#### Credentials
+
 Despite it is possible to include in the URL the user info segment in the form of `user:password` it is not recommended to do this for obvious security reasons. If authentication is required for accessing a resource, the credentials will be stored aside of the URL. Then a DataSHIELD user having a restricted access to the resource, will be able to read the URL but not the associated credentials.
 
 The credentials that are supported are defined by the pair: 
 
-* `identity`: can be a user name or a account identifier and is optional (because the `secret` may be used to identify the requester),
-* `secret`: can be a password or a token.
+| Property | Description |
+| -------- | ----------- |
+| `identity` | can be a user name or a account identifier and is optional (because the `secret` may be used to identify the requester) |
+| `secret` | can be a password or a token |
 
 ### Web Services
 
