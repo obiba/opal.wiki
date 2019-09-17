@@ -1,0 +1,50 @@
+## Summary
+
+The paradigm of storing data in the Opal's database appears to be limited when data are becoming very large (billions of rows, millions of variables) or when data are becoming complex (not a simple 2-dimension dataset, but possibly multiple ones, related to each other as in a domain specific database schema). With such big/complex datasets, it makes no sense to copy them in Opal's space. Only the way to access them (authentication may apply), and eventually the way to retrieve metadata (size, timestamps, description, etc.) should be needed.
+
+When it comes to analyse these large data, most likely in a R/DataSHIELD environment, the same limitations apply because the R server computation capabilities may be limited. Therefore it should be possible to describe the computation resources.
+
+To address these needs, the concept of "reference to a resource" is introduced in this specification. A resource can be a dataset (e.g. a file stored in the local file system or in a file store server) or a server with some computation capabilities (e.g. execution of the `plink` command through `ssh`).
+
+There is already a standard for describing the reference to a resource: [Uniform Resource Identifier](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) (URI). This standard is flexible and robust enough (the Web is based on that), to define either a resource location ([Uniform Resource Locator](https://en.wikipedia.org/wiki/URL), URL) or a resource within a namespace ([Uniform Resource Name](https://en.wikipedia.org/wiki/Uniform_Resource_Name), URN).
+
+
+
+
+## Rational
+
+*This should cover the why: why is this change being proposed or feature being implemented. This should not simply state "because the user
+wants it". If it's a user requirement, it should describe the user's rationale.*
+
+## User Stories
+
+*Describe simply who is doing what and how to obtain the result.*
+
+| #   | Who           | What          | How           | Result        |
+| --- | ------------- | ------------- | ------------- | ------------- |
+| 1   |               |               |               |               |
+| 2   |               |               |               |               |
+| ... |               |               |               |               |
+
+## Scope
+
+*Affected technical material.*
+
+## Design and Implementation Plan
+
+*This section should describe a plan of action (the "how") to implement the changes discussed.*
+
+### Domain
+
+### Web Services
+
+### UI Mockups
+
+## Test/Demo Plan
+
+*How can the feature be tested or demonstrated. It is important to describe this in fairly great details so anyone can perform the demo or test.*
+
+## Unresolved Issues
+
+*This should highlight any issues that should be addressed in further specifications, and not problems with the specification itself; since any
+specification with problems cannot be approved.*
