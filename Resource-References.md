@@ -62,10 +62,6 @@ The resource interface is rather minimalistic as it only needs to:
 | `credentials` | Authentication info, see *Credentials* |
 | `toURL()` | Get resource as a URL |
 
-Examples of Resource interface implementation:
-
-
-
 #### Credentials
 
 Despite it is possible to include in the URL the user info segment in the form of `user:password` it is not recommended to do this for obvious security reasons. If authentication is required for accessing a resource, the credentials will be stored aside of the URL. Then a DataSHIELD user having a restricted access to the resource, will be able to read the URL but not the associated credentials.
