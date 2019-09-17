@@ -31,9 +31,28 @@ Opal internal database, web services and GUI.
 
 ## Design and Implementation Plan
 
-*This section should describe a plan of action (the "how") to implement the changes discussed.*
-
 ### Domain
+
+In order to facilitate the creation of a resource URL, a form can be provided to capture the different parts of the URL in an understandable manner. The type of the form is related to the `scheme` of the URL and/or of the usage that will be done with this form.
+
+Examples:
+
+| Resource type | URL example |
+| ------------- | ----------- |
+| File that can be downloaded | `https://example.org/path/to/the/file.csv` |
+| File that can be read locally | `file:/path/to/the/file.csv` or `file:///path/to/the/file.csv` |
+| MySQL database table | `mysql://example.org/database/table` |
+| MongoDB database collection | `mongodb://example.org:27017/database/collection` |
+| Directory where commands can be executed through SSH | `ssh://example.org:22/path/to/data/directory?exec=plink,ls` |
+| File that can be downloaded through SSH | `scp://example.org:22/path/to/the/file.csv` |
+| Application web services that can be triggered | `https://app.example.org/` |
+
+Despite it is possible to include in the URL the user info segment in the form of `user:password@host:port` it is not recommended to do this for obvious security reasons. If authentication is required for accessing a resource, the credentials will be stored aside of the URL. Then a DataSHIELD user having a restricted access to the resource, will be able to read the URL but not the associated credentials.
+
+The credentials that are supported are defined by the pair: 
+
+* `identity`: can be a user name or a account identifier and is optional (because the `secret` may be used to identify the requester),
+* `secret`: can be a password or a token.
 
 ### Web Services
 
