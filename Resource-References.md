@@ -27,7 +27,7 @@ Being able to access big or complex datasets, without facing the limitations due
 
 ## Scope
 
-*Affected technical material.*
+Opal internal database, web services and GUI.
 
 ## Design and Implementation Plan
 
