@@ -73,6 +73,31 @@ The credentials that are supported are defined by the pair:
 | `identity` | can be a user name or a account identifier and is optional (because the `secret` may be used to identify the requester) |
 | `secret` | can be a password or a token |
 
+### R/DataSHIELD
+
+When a resource is assigned to a R server session, a object of class *resource* is created by Opal.
+
+```
+res <- new.env()
+class(res) <- "resource"
+res$name <- "NA19462.final.cram"
+res$uri <- "aws:/1000genomes/1000G_2504_high_coverage/data/ERR3239775/NA19462.final.cram"
+res$identity <- "awsaccountid"
+res$secret <- "awssecret"
+```
+
+How this object is used/interpreted is the responsibility of the user. The URL `scheme` can drive the usage.
+
+| Scheme | R Package |
+| ------ | --------- |
+| `aws`  | `aws.s3`  |
+| `ssh`  | `ssh` |
+| `scp`  | `ssh` |
+| `mysql` | `DBI`, `RMySQL` |
+| `mongodb` | `nodbi`, `mongolite` |
+| `https` | `httr` |
+| ... | | 
+
 ### Web Services
 
 ### UI Mockups
