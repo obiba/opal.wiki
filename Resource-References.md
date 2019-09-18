@@ -100,6 +100,27 @@ How this object is used/interpreted is the responsibility of the user (?). The U
 
 The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently be used to extract the scheme, host, port, path, query, etc. elements.
 
+#### Coerce to data.frame
+
+If a R class more specific than *resource* can be defined, it is possible to coerce the *resource* R object to a data.frame using S3 class system. For instance if the resource represents a SQL table, it should be possible to make a data.frame over it by calling `as.data.frame()` function.
+
+```
+# resource to SQL table in a MySQL database
+res <- new.env()
+res$name <- "CNSIM1"
+res$uri <- "mysql://example.org/datashield/table"
+res$identity <- "dbuser"
+res$secret <- "dbpassword"
+class(res) <- c("resource", "sqltable")
+
+# coerce function to data.frame
+as.data.frame.sqltable <- function(x, row.names = NULL, optional = FALSE, ...) {
+  # extract SQL driver, host, user credentials from resource object
+  # create a database connection using DBI and appropriate driver
+  # create a data.frame over the SQL table
+}
+```
+
 ### Web Services
 
 ### UI Mockups
