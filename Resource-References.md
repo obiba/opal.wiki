@@ -46,7 +46,7 @@ Examples:
 | Directory where commands can be executed through SSH | `ssh://example.org:22/path/to/data/directory?exec=plink,ls` |
 | File that can be downloaded through SSH | `scp://example.org:22/path/to/the/file.csv` |
 | Application web services that can be triggered | `https://app.example.org/` |
-| File that can be downloaded from Amazon Web Services S3 file store | `aws:/bucket/path/to/the/file/object.csv` |
+| File that can be downloaded from Amazon Web Services S3 file store | `s3://bucket/path/to/the/file/object.csv` |
 
 #### Resource Interface
 
@@ -81,7 +81,7 @@ When a resource is assigned to a R server session, a object of class *resource* 
 res <- new.env()
 class(res) <- "resource"
 res$name <- "NA19462.final.cram"
-res$uri <- "aws:/1000genomes/1000G_2504_high_coverage/data/ERR3239775/NA19462.final.cram"
+res$uri <- "s3://1000genomes/1000G_2504_high_coverage/data/ERR3239775/NA19462.final.cram"
 res$identity <- "awsaccountid"
 res$secret <- "awssecret"
 ```
@@ -90,13 +90,15 @@ How this object is used/interpreted is the responsibility of the user (?). The U
 
 | Scheme | R Package |
 | ------ | --------- |
-| `aws`  | `aws.s3`  |
+| `s3`  | `aws.s3`  |
 | `ssh`  | `ssh` |
 | `scp`  | `ssh` |
 | `mysql` | `DBI`, `RMySQL` |
 | `mongodb` | `nodbi`, `mongolite` |
 | `https` | `httr` |
-| ... | | 
+| ... | ... |
+
+The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently be used to extract the scheme, host, port, path, query, etc. elements.
 
 ### Web Services
 
