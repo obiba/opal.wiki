@@ -132,11 +132,19 @@ The data.frame is a generic type. A file resource could also be coerced to a dom
 
 A resource does not necessarily represent data. It can also represent a shell command or an application with web services.
 
+
  
+### Plugins
+
+*Add new resource form/type with a plugin*
 
 ### Web Services
 
+*Web services for managing resources programatically*
+
 ### UI Mockups
+
+*Web UI for managing resources manually*
 
 ## Test/Demo Plan
 
