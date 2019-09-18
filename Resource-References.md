@@ -102,7 +102,9 @@ The `httr` package has a function for parsing URLs, [parse_url()](https://www.rd
 
 #### Coerce to data.frame
 
-If a R class more specific than *resource* can be defined, it is possible to coerce the *resource* R object to a data.frame using S3 class system. For instance if the resource represents a SQL table, it should be possible to make a data.frame over it by calling `as.data.frame()` function.
+If a R class more specific than *resource* can be defined, it is possible to coerce the *resource* R object to a data.frame using S3 class system. 
+
+For instance if the resource represents a SQL table, it should be possible to make a data.frame over it by calling `as.data.frame()` function.
 
 ```
 # resource to SQL table in a MySQL database
@@ -120,6 +122,8 @@ as.data.frame.sqltable <- function(x, row.names = NULL, optional = FALSE, ...) {
   # create a data.frame over the SQL table
 }
 ```
+Another example could be to download a file (or read locally a file) and make a data.frame using one of the readers provided by [tidyverse](https://www.tidyverse.org/).
+
 
 ### Web Services
 
