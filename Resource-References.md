@@ -59,7 +59,7 @@ The resource interface is rather minimalistic as it only needs to:
 | Property/Function | Description |
 | ----------------- | ----------- |
 | `name`   | Unique name in the project where it is defined |
-| `type` | A type name that can be used by R to interpret the data accessible by the resource, see *Coerce a resource to a R object* |
+| `type` | A (optional) type name that can be used by R to interpret the data accessible by the resource, see *Coerce a resource to a R object* |
 | `credentials` | Authentication info, see *Credentials* |
 | `toURL()` | Get resource as a URL |
 
@@ -128,6 +128,11 @@ Another example could be to download a file (or read locally a file) and make a 
 
 The data.frame is a generic type. A file resource could also be coerced to a domain specific type, such as a [Bioconductor Expression Set](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf). 
 
+#### Accessing a computation resource
+
+A resource does not necessarily represent data. It can also represent a shell command or an application with web services.
+
+ 
 
 ### Web Services
 
