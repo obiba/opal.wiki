@@ -79,30 +79,30 @@ When a resource is assigned to a R server session, a object of class *resource* 
 
 ```
 res <- new.env()
-class(res) <- "resource"
+class(res) <- c("resource", "cram")
 res$name <- "NA19462.final.cram"
 res$uri <- "s3://1000genomes/1000G_2504_high_coverage/data/ERR3239775/NA19462.final.cram"
 res$identity <- "awsaccountid"
 res$secret <- "awssecret"
 ```
 
-How this object is used/interpreted is the responsibility of the user (?). The URL `scheme` can drive the usage.
+How this object is used/interpreted is the responsibility of the user. Both the `class()` of the R object and the URL `scheme` can drive the usage and/or the coercions to a more complex R object.
 
 | Scheme | R Package |
 | ------ | --------- |
-| `s3`  | `aws.s3`  |
+| `s3`   | `aws.s3`  |
 | `ssh`  | `ssh` |
 | `scp`  | `ssh` |
-| `mysql` | `DBI`, `RMySQL` |
+| `mysql`   | `DBI`, `RMySQL` |
 | `mongodb` | `nodbi`, `mongolite` |
-| `https` | `httr` |
-| ... | ... |
+| `https`   | `httr` |
+| ...       | ... |
 
 The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently be used to extract the scheme, host, port, path, query, etc. elements.
 
 #### Coerce to data.frame
 
-If a R class more specific than *resource* can be defined, it is possible to coerce the *resource* R object to a data.frame using S3 class system. 
+If a R class more specific than *resource* is defined, it may be possible to coerce the *resource* R object to a data.frame using the S3 class system.
 
 For instance if the resource represents a SQL table, it should be possible to make a data.frame over it by calling `as.data.frame()` function.
 
@@ -122,7 +122,12 @@ as.data.frame.sqltable <- function(x, row.names = NULL, optional = FALSE, ...) {
   # create a data.frame over the SQL table
 }
 ```
+
 Another example could be to download a file (or read locally a file) and make a data.frame using one of the readers provided by [tidyverse](https://www.tidyverse.org/).
+
+#### Coerce to other types
+
+A *resource* does not necessarily needs to be turned to a data.frame (that's the whole point of using resources), it is possible to coerce a resource to a domain specific type. For instance a file resource could be coerced to a [Bioconductor Expression Set](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf). 
 
 
 ### Web Services
