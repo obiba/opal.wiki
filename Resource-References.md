@@ -86,7 +86,7 @@ res$identity <- "awsaccountid"
 res$secret <- "awssecret"
 ```
 
-How this object is used/interpreted is the responsibility of the user. The URL `scheme` can drive the usage.
+How this object is used/interpreted is the responsibility of the user (?). The URL `scheme` can drive the usage.
 
 | Scheme | R Package |
 | ------ | --------- |
