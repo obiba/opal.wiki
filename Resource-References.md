@@ -59,6 +59,7 @@ The resource interface is rather minimalistic as it only needs to:
 | Property/Function | Description |
 | ----------------- | ----------- |
 | `name`   | Unique name in the project where it is defined |
+| `type` | A type name that can be used by R to interpret the data accessible by the resource, see *Coerce a resource to a R object* |
 | `credentials` | Authentication info, see *Credentials* |
 | `toURL()` | Get resource as a URL |
 
@@ -75,7 +76,7 @@ The credentials that are supported are defined by the pair:
 
 ### R/DataSHIELD
 
-When a resource is assigned to a R server session, a object of class *resource* is created by Opal.
+When a resource is assigned to a R server session, a object of class *resource* is created by Opal, with eventually an additional class specification to inform R about the type of the data made accessible by the resource.
 
 ```
 res <- new.env()
@@ -100,9 +101,9 @@ How this object is used/interpreted is the responsibility of the user. Both the 
 
 The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently be used to extract the scheme, host, port, path, query, etc. elements.
 
-#### Coerce to data.frame
+#### Coerce a resource to a R object
 
-If a R class more specific than *resource* is defined, it may be possible to coerce the *resource* R object to a data.frame using the S3 class system.
+If a R class more specific than *resource* is defined, it may be possible to coerce the *resource* to a domain specific R object. This can be achieved by using the S3 class system, usually through the extension of `as.*()` functions.
 
 For instance if the resource represents a SQL table, it should be possible to make a data.frame over it by calling `as.data.frame()` function.
 
@@ -125,9 +126,7 @@ as.data.frame.sqltable <- function(x, row.names = NULL, optional = FALSE, ...) {
 
 Another example could be to download a file (or read locally a file) and make a data.frame using one of the readers provided by [tidyverse](https://www.tidyverse.org/).
 
-#### Coerce to other types
-
-A *resource* does not necessarily needs to be turned to a data.frame (that's the whole point of using resources), it is possible to coerce a resource to a domain specific type. For instance a file resource could be coerced to a [Bioconductor Expression Set](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf). 
+The data.frame is a generic type. A file resource could also be coerced to a domain specific type, such as a [Bioconductor Expression Set](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf). 
 
 
 ### Web Services
