@@ -136,11 +136,11 @@ A resource does not necessarily represent data. It can also represent a shell co
 
 For example, a omic analysis is using the [plink](https://www.cog-genomics.org/plink) command to delegate data computation. This command can be launched locally if the *plink* command exists locally and if the input file(s) are also available locally. In which case the *plink* resource could be declared as: 
 
-`shell:/work/dir?exec=plink,ls`
+`shell:/work/dir?exec=plink,bcftools,ls`
 
 Or another case would be that the plink command is to be issued through ssh, then the URL becomes:
 
-`ssh://example.org:22/work/dir?exec=plink,ls`
+`ssh://example.org:22/work/dir?exec=plink,bcftools,ls`
 
 Whether *plink* is run locally or remotely affects the way the input file are handled (downloaded or accessed locally).
 
