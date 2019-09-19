@@ -4,7 +4,7 @@
 * [Rationale](#rationale)
 * [User Stories](#user-stories)
 * [Scope](#scope)
-* [Design etc](#design-and-implementation-plan)
+* [Design and Implementation Plan](#design-and-implementation-plan)
   * [Domain](#domain)
     * [Resource Interface](#resource-interface)
     * [Credentials](#credentials)
@@ -156,7 +156,7 @@ The data.frame is a generic type. A file resource could also be coerced to a dom
 
 A resource does not necessarily represent data. It can also represent a shell command or an application with web services.
 
-**Shell Command**
+##### Shell Command
 
 For example, a omic analysis is using the [plink](https://www.cog-genomics.org/plink) command to delegate data computation. This command can be launched locally if the *plink* command exists locally and if the input file(s) are also available locally. In which case the *plink* resource could be declared as: 
 
@@ -168,7 +168,7 @@ Or another case would be that the plink command is to be issued through ssh, the
 
 Whether *plink* is run locally or remotely affects the way the input file are handled (downloaded or accessed locally).
 
-**Application Web Services**
+##### Application Web Services
 
 In the case of a remote web server exposing web services, dedicated client must exists in the R server in order to know how to authenticate and how to get data or execute some tasks.
 
