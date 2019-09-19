@@ -9,6 +9,7 @@
     * [Resource Interface](#resource-interface)
     * [Credentials](#credentials)
     * [Grouping Resources](#grouping-resources)
+    * [Permissions](#permissions)
   * [R/DataSHIELD](#rdatashield)
     * [Coerce a Resource to a R Object](#coerce-a-resource-to-a-r-object)
     * [Accessing a Computation Resource](#accessing-a-computation-resource)
@@ -96,7 +97,11 @@ The credentials that are supported are defined by the pair:
 
 #### Grouping Resources
 
-Because several resources can be involved an analysis pipeline (e.g. a computation resource and the files that are to be processed), it should be possible to group some resources, to apply consistent permissions on them and to assign into R this group of resources in one request. 
+Because several resources can be involved an analysis pipeline (e.g. a computation resource and the files that are to be processed), it should be possible to group some resources, to apply consistent permissions on them and to assign into R this group of resources in one request.
+
+#### Permissions
+
+A DataSHIELD user can have permission to see dataset's meta-data (the data dictionary) but the individual level data. For a resource, an equivalent permission would be to see the URL of the resource and its meta-data (if there are some, e.g. file size) but not the associated credentials.
 
 ### R/DataSHIELD
 
