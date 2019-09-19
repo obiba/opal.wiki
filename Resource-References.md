@@ -14,7 +14,7 @@ This will make Opal more generic, from a data repository to a data hub.
 
 ## Rationale
 
-Being able to access big or complex datasets, without facing the limitations due to copying data into Opal and to enforcing a domain specific data model into a 2 dimensional one. The ultimate usage that is envisioned is the DataSHIELD context, where resources must be fully available on the server side (to conduct analytics) without disclosing private information to the client side.
+Being able to access big or complex datasets, without facing the limitations of copying data into Opal and of enforcing a domain specific data model into a 2 dimensional one. The ultimate usage that is envisioned is the DataSHIELD context, where resources must be fully available on the server side (to conduct analytics) without disclosing private information to the client side.
 
 ## User Stories
 
