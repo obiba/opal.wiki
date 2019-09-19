@@ -175,7 +175,7 @@ Whether *plink* is run locally or remotely affects the way the input file are ha
 
 ##### Application Web Services
 
-In the case of a remote web server exposing web services, dedicated client must exists in the R server in order to know how to authenticate and how to get data or execute some tasks.
+In the case of a remote web server exposing web services, dedicated client must exists in the R server in order to know how to authenticate and how to get data or execute some tasks. In some situation, the scheme of the URL could be expanded to qualify the application. For instance, the URL is the location of a file in the Opal file system (`https://opal-demo.obiba.org/ws/files/data/sample.csv`), the type of R object class would be `csv` because we want to be able to coerce the CSV file to a data.frame, but how to use the credentials if we don't know that this remote server is Opal? The solution could be to qualify the type of the application in the scheme, for instance `opal+https://opal-demo.obiba.org/ws/files/data/sample.csv`.
 
 ### Plugins
 
