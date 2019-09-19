@@ -10,7 +10,7 @@
     * [Credentials](#credentials)
     * [Grouping Resources](#grouping-resources)
   * [R/DataSHIELD](#rdatashield)
-    * [Coerce a Resource to a R Object](#coerce-a-resource-to-a-r-bject)
+    * [Coerce a Resource to a R Object](#coerce-a-resource-to-a-r-object)
     * [Accessing a Computation Resource](#accessing-a-computation-resource)
   * [Plugins](#plugins)
   * [Web Services](#web-services)
