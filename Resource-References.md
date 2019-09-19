@@ -1,5 +1,18 @@
 > Status: DRAFT
 
+* [Summary](#summary)
+* [Rationale](#rationale)
+* [User Stories](#user-stories)
+* [Scope](#scope)
+* [Design etc](#design-and-implementation-plan)
+  * [Domain](#domain)
+    * [Resource interface](#resource-interface)
+    * [Credentials](#credentials)
+    * [Grouping Resources](#grouping-resources)
+  * [R/DataSHIELD](#rdatashield)
+* [Test/Demo Plan](#testdemo-plan)
+* [Unresolved Issues](#unresolved-issues)
+
 ## Summary
 
 The paradigm of storing data in the Opal's database appears to be limited when data are becoming very large (billions of rows, millions of variables) or when data are becoming complex (not a simple 2-dimension dataset, but possibly multiple ones, related to each other as in a domain specific database schema). With such big/complex datasets, it makes no sense to copy them in Opal's space. Only the way to access them (authentication may apply), and eventually the way to retrieve metadata (size, timestamps, description, etc.) should be needed.
@@ -76,7 +89,7 @@ The credentials that are supported are defined by the pair:
 | `identity` | can be a user name or a account identifier and is optional (because the `secret` may be used to identify the requester) |
 | `secret` | can be a password or a token |
 
-#### Grouping resources
+#### Grouping Resources
 
 Because several resources can be involved an analysis pipeline (e.g. a computation resource and the files that are to be processed), it should be possible to group some resources, to apply consistent permissions on them and to assign into R this group of resources in one request. 
 
