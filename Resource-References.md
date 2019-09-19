@@ -10,6 +10,11 @@
     * [Credentials](#credentials)
     * [Grouping Resources](#grouping-resources)
   * [R/DataSHIELD](#rdatashield)
+    * [Coerce a Resource to a R Object](#coerce-a-resource-to-a-r-bject)
+    * [Accessing a Computation Resource](#accessing-a-computation-resource)
+  * [Plugins](#plugins)
+  * [Web Services](#web-services)
+  * [UI Mockups](#ui-mockups)
 * [Test/Demo Plan](#testdemo-plan)
 * [Unresolved Issues](#unresolved-issues)
 
@@ -120,7 +125,7 @@ How this object is used/interpreted is the responsibility of the user. Both the 
 
 The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently be used to extract the scheme, host, port, path, query, etc. elements.
 
-#### Coerce a resource to a R object
+#### Coerce a Resource to a R Object
 
 If a R class more specific than *resource* is defined, it may be possible to coerce the *resource* to a domain specific R object. This can be achieved by using the S3 class system, usually through the extension of `as.*()` functions.
 
@@ -147,7 +152,7 @@ Another example could be to download a file (or read locally a file) and make a 
 
 The data.frame is a generic type. A file resource could also be coerced to a domain specific type, such as a [Bioconductor Expression Set](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf). 
 
-#### Accessing a computation resource
+#### Accessing a Computation Resource
 
 A resource does not necessarily represent data. It can also represent a shell command or an application with web services.
 
