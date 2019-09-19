@@ -67,7 +67,7 @@ The resource interface is rather minimalistic as it only needs to:
 
 #### Credentials
 
-Despite it is possible to include in the URL the user info segment in the form of `user:password` it is not recommended to do this for obvious security reasons. If authentication is required for accessing a resource, the credentials will be stored aside of the URL. Then a DataSHIELD user having a restricted access to the resource, will be able to read the URL but not the associated credentials.
+Despite it is possible to include in the URL [the user info](https://tools.ietf.org/html/rfc3986#section-3.2.1) segment in the form of `user:password` it is strongly not recommended to do this for obvious security reasons. If authentication is required for accessing a resource, the credentials will be stored aside of the URL. Then a DataSHIELD user having a restricted access to the resource, will be able to read the URL but not the associated credentials.
 
 The credentials that are supported are defined by the pair: 
 
