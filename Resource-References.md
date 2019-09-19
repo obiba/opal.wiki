@@ -6,7 +6,7 @@
 * [Scope](#scope)
 * [Design etc](#design-and-implementation-plan)
   * [Domain](#domain)
-    * [Resource interface](#resource-interface)
+    * [Resource Interface](#resource-interface)
     * [Credentials](#credentials)
     * [Grouping Resources](#grouping-resources)
   * [R/DataSHIELD](#rdatashield)
