@@ -174,7 +174,22 @@ In the case of a remote web server exposing web services, dedicated client must 
 
 ### Plugins
 
-*Add new resource form/type with a plugin*
+Opal has a plugin architecture that allows to extend some of its features (import/export format for instance). A new type of plugin can be defined, *Resource Plugin*, which purpose is to declare a new type of resource:
+
+* a form to capture resource parameters in a user-friendly manner
+* make a URL from these parameters
+* declare the type of the data being described by the resource (if applicable)
+* test the accessibility of the resource (if possible): get the meta-data (file size, timestamps etc.) or verify that credentials are valid (database or remote server connection)
+
+Default types that will be provided by Opal:
+
+* local files (special flavor for the ones stored in Opal's file system)
+* files accessible via HTTPS
+* files accessible via SCP
+* database connections (MySQL, MariaDB, PostgreSQL, MongoDB)
+* SSH connection
+
+Example of a resource plugin will be based on Amazon Web Services S3 file store.
 
 ### Web Services
 
