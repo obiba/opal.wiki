@@ -76,6 +76,10 @@ The credentials that are supported are defined by the pair:
 | `identity` | can be a user name or a account identifier and is optional (because the `secret` may be used to identify the requester) |
 | `secret` | can be a password or a token |
 
+#### Grouping resources
+
+Because several resources can be involved an analysis pipeline (e.g. a computation resource and the files that are to be processed), it should be possible to group some resources, to apply consistent permissions on them and to assign into R this group of resources in one request. 
+
 ### R/DataSHIELD
 
 When a resource is assigned to a R server session, a object of class *resource* is created by Opal, with eventually an additional class specification to inform R about the type of the data made accessible by the resource.
