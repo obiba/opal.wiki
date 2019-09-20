@@ -117,20 +117,6 @@ res$identity <- "awsaccountid"
 res$secret <- "awssecret"
 ```
 
-How this object is used/interpreted is the responsibility of the user. Both the `class()` of the R object and the URL `scheme` can drive the usage and/or the coercions to a more complex R object.
-
-| Scheme | R Package |
-| ------ | --------- |
-| `s3`   | `aws.s3`  |
-| `ssh`  | `ssh` |
-| `scp`  | `ssh` |
-| `mysql`   | `DBI`, `RMySQL` |
-| `mongodb` | `nodbi`, `mongolite` |
-| `https`   | `httr` |
-| ...       | ... |
-
-The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently be used to extract the scheme, host, port, path, query, etc. elements.
-
 #### Coercing a Resource to a R Object
 
 If a R class more specific than *resource* is defined, it may be possible to coerce the *resource* to a domain specific R object. This can be achieved by using the S3 class system, usually through the extension of `as.*()` functions.
@@ -188,7 +174,7 @@ Then the R object class would be `csv` because we want to be able to coerce the 
 
 We then need to have in R two types of resolver:
 
-* _scheme resolver_, for driving the data retrieval, 
+* _URL scheme resolver_, for driving the data retrieval, 
 * _data type resolver_, for driving the data transformations.
 
 The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package.
@@ -230,6 +216,22 @@ class(res) <- c("resource", "csv")
 # (this section is a assignment operation triggered by the R client)
 df <- as.data.frame(res)
 ```
+
+Here is a list of R packages that can help in the implementation of the URL scheme resolvers:
+
+| URL Scheme   | R Package |
+| ------------ | --------- |
+| `s3`         | `aws.s3`  |
+| `ssh`        | `ssh` |
+| `scp`        | `ssh` |
+| `mysql`      | `DBI`, `RMySQL` |
+| `mongodb`    | `nodbi`, `mongolite` |
+| `https`      | `httr` |
+| `opal+https` | `opalr` |
+| ...          | ... |
+
+The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently be used to extract the scheme, host, port, path, query, etc. elements.
+
 
 ### Plugins
 
