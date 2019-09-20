@@ -242,7 +242,7 @@ The *resourcer* package will also expose some functions:
 | `resolve(x)` | Find the *Resolver* object in the registry that is for the resource object `x` |
 
 
-Example of usage:
+Example of usage, that turns a remote file stored in a application to a data.frame:
 
 ```r
 # make a data.frame from a resource
@@ -281,6 +281,28 @@ res <- resourcer::newResource(
 # coerce the csv file in the opal server to a data.frame
 # (this section is a assignment operation triggered by the R client)
 df <- as.data.frame(res)
+```
+
+Another example of usage, that explicitly use the connection object:
+
+```r
+# make an application resource on a ssh server 
+# (this section is to be done by opal at resource assignment time)
+res <- resourcer::newResource(
+  name = "supercomp1",
+  url = "ssh://server1.example.org/work/dir",
+  identity = "sshaccountid",
+  secret = "sshaccountpwd",
+  class = NULL
+)
+
+# get ssh client from resource object
+resolver <- SshResolver$new()
+session <- resolver$getClient(res) # does a ssh::ssh_connect()
+
+# use ssh (see examples https://ropensci.org/technotes/2018/06/12/ssh-02/)
+ssh::ssh_exec_internal(session, command = "ls")
+ssh::ssh_disconnect(session)
 ```
 
 Here is a list of R packages that can help in the implementation of the URL scheme resolvers:
