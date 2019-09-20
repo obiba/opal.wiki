@@ -80,10 +80,10 @@ The resource interface is rather minimalistic as it only needs to:
 
 | Property/Function | Description |
 | ----------------- | ----------- |
-| `name`   | Unique name in the project where it is defined |
-| `type` | A (optional) type name that can be used by R to interpret the format of the data described by the resource, see [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object) |
-| `credentials` | Authentication info, see [Credentials](#credentials) |
-| `toURL()` | Get resource as a URL |
+| `String: name`   | Unique name in the project where it is defined |
+| `String: type` | A (optional) type name that can be used by R to interpret the format of the data described by the resource, see [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object) |
+| `Credentials: getCredentials()` | Authentication info, see [Credentials](#credentials) |
+| `String: toURL()` | Get resource as a URL |
 
 #### Credentials
 
@@ -93,8 +93,8 @@ The credentials that are supported are defined by the pair:
 
 | Property | Description |
 | -------- | ----------- |
-| `identity` | can be a user name or a account identifier and is optional (because the `secret` may be used to identify the requester) |
-| `secret` | can be a password or a token |
+| `String: identity` | can be a user name or a account identifier and is optional (because the `secret` may be used to identify the requester) |
+| `String: secret` | can be a password or a token |
 
 #### Grouping Resources
 
