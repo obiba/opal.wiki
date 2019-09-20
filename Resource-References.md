@@ -210,7 +210,7 @@ as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
 # register a opal resolver
 resourcer::registerResolver(OpalResolver$new())
 
-# make a csv file resource on a opal server
+# make a csv file resource on a opal server (this section is to be done by opal at resource assignment time)
 res <- new.env()
 res$name <- "CNSIM1"
 res$uri <- "opal+https://opal-demo.obiba.org/ws/files/data/sample.csv"
@@ -218,7 +218,7 @@ res$secret <- "WTxCVpOy3dbNYwQbEAzQrPV2KZQFeQCa"
 class(res) <- c("resource", "csv")
 
 # coerce the csv file in the opal server to a data.frame
-df <- as.data.frame(x)
+df <- as.data.frame(res)
 ```
 
 ### Plugins
