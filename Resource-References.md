@@ -209,7 +209,13 @@ as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
 
 # register a opal resolver
 # (this section is to be done automatically when the package containing the OpalResolver class is loaded)
-resourcer::registerResolver(OpalResolver$new())
+resourcer::registerResolver(OpalResolver$new())      # opal+https
+# other resolvers
+resourcer::registerResolver(SshResolver$new())       # ssh or scp
+resourcer::registerResolver(LocalFileResolver$new()) # file
+resourcer::registerResolver(SqlTableResolver$new())  # mysql, mariadb or postgre
+resourcer::registerResolver(S3Resolver$new())        # s3
+# etc.
 
 # make a csv file resource on a opal server 
 # (this section is to be done by opal at resource assignment time)
