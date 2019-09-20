@@ -279,6 +279,13 @@ Default types that will be provided by Opal:
 
 Example of a resource plugin will be based on Amazon Web Services S3 file store.
 
+The *Resource Plugin* is based on the *ResourceService* interface that is a factory of *Resource* objects.
+
+| Method | Description |
+| ------ | ----------- |
+| `JSONObject: getSchemaForm()` | Get the "schema form" object to generate the resource specific form in Opal UI (the concept of schema-form already exists in Opal, see *DatasourceService*) |
+| `Resource: createResource(name, parameters, credentials)` | Factory method that creates a *Resource* object, the parameters being the result of the schema-form data capture |
+
 ### Web Services
 
 *Web services for managing resources programatically*
