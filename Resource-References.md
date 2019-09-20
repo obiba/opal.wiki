@@ -153,9 +153,9 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 | ---- | ----------- |
 | `GET /project/{p}/resources` | List the resources of a project |
 | `POST /project/{p}/resources` | Create a new resource in a project |
-| `GET /project/{p}/resource/{res} | Get a single resource of a project |
-| `PUT /project/{p}/resource/{res} | Update a resource of a project | 
-| `DELETE /project/{p}/resource/{res} | Delete a resource of a project | 
+| `GET /project/{p}/resource/{res}` | Get a single resource of a project |
+| `PUT /project/{p}/resource/{res}` | Update a resource of a project | 
+| `DELETE /project/{p}/resource/{res}` | Delete a resource of a project | 
 
 #### Resources R/DataSHIELD Assignment Web Services 
 
