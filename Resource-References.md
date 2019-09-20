@@ -254,7 +254,7 @@ The `httr` package has a function for parsing URLs, [parse_url()](https://www.rd
 
 ### Plugins
 
-Opal has a plugin architecture that allows to extend some of its features (import/export format for instance). A new type of plugin can be defined, *Resource Plugin*, which purpose is to declare a new type of resource:
+[Opal has a plugin architecture](http://opaldoc.obiba.org/en/latest/admin/plugins.html) that allows to extend some of its features (import/export format for instance). A new type of plugin can be defined, *Resource Plugin*, which purpose is to declare a new type of resource:
 
 * a form to capture resource parameters in a user-friendly manner
 * make a URL from these parameters
