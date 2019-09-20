@@ -183,16 +183,25 @@ The data format resolver will make use of the [S3 method dispatch system](http:/
 
 The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package.
 
-Let's call *Resolver* the R6 base class:
+Let's call *Resolver* the R6 base class which public functions would be:
 
-| R6 Function | Description |
-| ----------- | ----------- |
+| Resolver class Function | Description |
+| ----------------------- | ----------- |
 | `isFor(x)`  | Test whether the resource `x` can be handled by the resolver (function used by the resolver registry to find which one applies) |
 | `downloadFile(x, fileext = "")` | From a resource `x`, get the data from the URL into a file with provided file extension |
 | `asDataFrame(x, row.names = NULL, optional = FALSE, ...)` | Coerce the resource `x` to a data frame |
 | `getClient(x)` | Get the client object from the resource `x` |
 
 This base class is to be inherited by specialized resource resolver implementations: *OpalResolver* for instance will download a file from the Opal file system, or could directly produce a data frame from a table or from the downloaded file, or could return a `opal` client object using the `opalr` package.
+
+The *resourcer* package will also expose some functions:
+
+| *resolver* package Function | Description |
+| --------------------------- | ----------- |
+| `newResource(name, url, identity, secret, class)` | Create a `structure` object which main class attribute is "resource" |
+| `registerResolver(x)` | Register a *Resolver* object (create the registry object if it does not exists) |
+| `resolve(x)` | Find the *Resolver* object in the registry that is for the resource object `x` |
+
 
 Example of usage:
 
@@ -222,13 +231,12 @@ resourcer::registerResolver(S3Resolver$new())        # s3
 
 # make a csv file resource on a opal server 
 # (this section is to be done by opal at resource assignment time)
-res <- structure(
-  list(
-    name = "CNSIM1",
-    url = "opal+https://opal-demo.obiba.org/ws/files/data/CNSIM1.csv",
-    secret = "WTxCVpOy3dbNYwQbEAzQrPV2KZQFeQCa"
-  ),
-  class = c("resource", "csv")
+res <- resourcer::newResource(
+  name = "CNSIM1",
+  url = "opal+https://opal-demo.obiba.org/ws/files/data/CNSIM1.csv",
+  identity = NULL,
+  secret = "WTxCVpOy3dbNYwQbEAzQrPV2KZQFeQCa",
+  class = "csv"
 )
 
 # coerce the csv file in the opal server to a data.frame
