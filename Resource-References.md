@@ -10,14 +10,14 @@
     * [Credentials](#credentials)
     * [Grouping Resources](#grouping-resources)
     * [Permissions](#permissions)
-  * [R/DataSHIELD](#rdatashield)
-    * [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object)
-    * [Accessing a Computation Resource](#accessing-a-computation-resource)
-    * [Resource Resolvers](#resource-resolvers)
   * [Plugins](#plugins)
     * [Resource Service](#resource-service)
   * [Web Services](#web-services)
   * [UI Mockups](#ui-mockups)
+  * [R/DataSHIELD](#rdatashield)
+    * [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object)
+    * [Accessing a Computation Resource](#accessing-a-computation-resource)
+    * [Resource Resolvers](#resource-resolvers)
 * [Test/Demo Plan](#testdemo-plan)
 * [Unresolved Issues](#unresolved-issues)
 
@@ -84,7 +84,7 @@ The resource interface is rather minimalistic as it only needs to:
 | `String: name`   | Unique name in the project where it is defined |
 | `String: type` | A (optional) type name that can be used by R to interpret the format of the data described by the resource, see [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object) |
 | `Credentials: getCredentials()` | Authentication info, see [Credentials](#credentials) |
-| `String: toURL()` | Get resource as a URL |
+| `URL: toURL()` | Get resource as a URL |
 
 #### Credentials
 
@@ -104,6 +104,44 @@ Because several resources can be involved an analysis pipeline (e.g. a computati
 #### Permissions
 
 A DataSHIELD user can have permission to see dataset's meta-data (the data dictionary) but the individual level data. For a resource, an equivalent permission would be to see the URL of the resource and its meta-data (if there are some, e.g. file size) but not the associated credentials.
+
+
+### Plugins
+
+[Opal has a plugin architecture](http://opaldoc.obiba.org/en/latest/admin/plugins.html) that allows to extend some of its features (import/export format for instance). A new type of plugin can be defined, *Resource Plugin*, which purpose is to declare a new type of resource:
+
+* a form to capture resource parameters in a user-friendly manner
+* make a URL from these parameters
+* declare the type of the data being described by the resource (if applicable)
+* test the accessibility of the resource (if possible): get the meta-data (file size, timestamps etc.) or verify that credentials are valid (database or remote server connection)
+
+Default types that will be provided by Opal:
+
+* local files (special flavor for the ones stored in Opal's file system)
+* files accessible via HTTPS
+* files accessible via SCP
+* database connections (MySQL, MariaDB, PostgreSQL, MongoDB)
+* SSH connection
+
+Example of a resource plugin will be based on Amazon Web Services S3 file store.
+
+#### Resource Service
+
+The *Resource Plugin* is based on the *ResourceService* interface that is a factory of *Resource* objects.
+
+| Method | Description |
+| ------ | ----------- |
+| `JSONObject: getSchemaForm()` | Get the "schema form" object to generate the resource specific form in Opal UI (the concept of schema-form already exists in Opal, see *DatasourceService*) |
+| `Resource: createResource(name, parameters, credentials)` | Factory method that creates a *Resource* object, the parameters being the result of the schema-form data capture |
+
+### Web Services
+
+*Web services for managing resources programatically*
+
+### UI Mockups
+
+*Web UI for managing resources manually*
+
 
 ### R/DataSHIELD
 
@@ -260,42 +298,6 @@ Here is a list of R packages that can help in the implementation of the URL sche
 
 The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently used to extract the scheme, host, port, path, query, etc. elements.
 
-
-### Plugins
-
-[Opal has a plugin architecture](http://opaldoc.obiba.org/en/latest/admin/plugins.html) that allows to extend some of its features (import/export format for instance). A new type of plugin can be defined, *Resource Plugin*, which purpose is to declare a new type of resource:
-
-* a form to capture resource parameters in a user-friendly manner
-* make a URL from these parameters
-* declare the type of the data being described by the resource (if applicable)
-* test the accessibility of the resource (if possible): get the meta-data (file size, timestamps etc.) or verify that credentials are valid (database or remote server connection)
-
-Default types that will be provided by Opal:
-
-* local files (special flavor for the ones stored in Opal's file system)
-* files accessible via HTTPS
-* files accessible via SCP
-* database connections (MySQL, MariaDB, PostgreSQL, MongoDB)
-* SSH connection
-
-Example of a resource plugin will be based on Amazon Web Services S3 file store.
-
-#### Resource Service
-
-The *Resource Plugin* is based on the *ResourceService* interface that is a factory of *Resource* objects.
-
-| Method | Description |
-| ------ | ----------- |
-| `JSONObject: getSchemaForm()` | Get the "schema form" object to generate the resource specific form in Opal UI (the concept of schema-form already exists in Opal, see *DatasourceService*) |
-| `Resource: createResource(name, parameters, credentials)` | Factory method that creates a *Resource* object, the parameters being the result of the schema-form data capture |
-
-### Web Services
-
-*Web services for managing resources programatically*
-
-### UI Mockups
-
-*Web UI for managing resources manually*
 
 ## Test/Demo Plan
 
