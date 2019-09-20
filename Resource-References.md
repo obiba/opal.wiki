@@ -239,7 +239,7 @@ The *resourcer* package will also expose some functions:
 | --------------------------- | ----------- |
 | `newResource(name, url, identity, secret, class)` | Create a `structure` object which main class attribute is "resource" |
 | `registerResolver(x)` | Register a *Resolver* object (create the registry object if it does not exists) |
-| `resolve(x)` | Find the *Resolver* object in the registry that is for the resource object `x` |
+| `resolveResource(x)` | Find the *Resolver* object in the registry that is for the resource object `x` |
 
 
 Example of usage, that turns a remote file stored in a application to a data.frame:
@@ -249,7 +249,7 @@ Example of usage, that turns a remote file stored in a application to a data.fra
 # (this section is to be defined in the resourcer package)
 as.data.frame.resource <- function(x, row.names = NULL, optional = FALSE, ...) {
   # find scheme resolver
-  resolver <- resourcer::resolve(x)
+  resolver <- resourcer::resolveResource(x)
   if (is.null(resolver)) {
     stop("No URL scheme resolver found for ", x$url)
   }
