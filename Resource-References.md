@@ -138,17 +138,13 @@ res <- structure(
   class = c("resource", "sqltable")
 )
 
-# coerce function to data.frame
-as.data.frame.sqltable <- function(x, row.names = NULL, optional = FALSE, ...) {
-  # extract SQL driver, host, user credentials from resource object
-  # create a database connection using DBI and appropriate driver
-  # create a data.frame over the SQL table
-}
+# coerce function from resource to data.frame
+as.data.frame(res)
 ```
 
-Another example could be to download a file (or read locally a file) and make a data.frame using one of the readers provided by [tidyverse](https://www.tidyverse.org/).
+Another example could be a resource that describes a file (to be downloaded or read locally) and make a data.frame using one of the readers provided by [tidyverse](https://www.tidyverse.org/).
 
-The data.frame is a generic type. A file resource could also be coerced to a domain specific type, such as a [Bioconductor Expression Set](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf). 
+The data.frame is a generic type. A resource could also be coerced to a domain specific type, such as a [Bioconductor Expression Set](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf) in a function `as.ExpressionSet()`. 
 
 #### Accessing a Computation Resource
 
@@ -201,8 +197,9 @@ This base class is to be inherited by specialized resource resolver implementati
 Example of usage:
 
 ```r
-# make a data.frame from a 'csv' resource
-as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
+# make a data.frame from a resource
+# (this section is to be defined in the resourcer package)
+as.data.frame.resource <- function(x, row.names = NULL, optional = FALSE, ...) {
   # find scheme resolver
   resolver <- resourcer::resolve(x)
   if (is.null(resolver)) {
