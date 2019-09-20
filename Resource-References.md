@@ -180,8 +180,10 @@ Then the R object class would be `csv` because we want to be able to coerce the 
 
 We then need to have in R two types of resolver:
 
-* _URL scheme resolver_, for driving the data retrieval, 
-* _data format resolver_, for driving the data transformations.
+* _data format resolver_, for driving the data transformations,
+* _URL scheme resolver_, for driving the data retrieval.
+
+The data format resolver will make use of the [S3 method dispatch system](http://adv-r.had.co.nz/S3.html), like with the `as.*()` functions.
 
 The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package.
 
