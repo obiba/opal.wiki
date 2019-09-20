@@ -136,7 +136,33 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 
 ### Web Services
 
-*Web services for managing resources programatically*
+#### Resource Plugin Web Services
+
+| REST | Description |
+| ---- | ----------- |
+| `GET /resource-plugins` | List the resource plugins |
+| `GET /resource-plugin/{p}` | Get a resource plugin |
+| `GET /resource-plugin/{p}/form` | Get the schema-form of a resource plugin |
+
+#### Project Resources Management Web Services
+
+| REST | Description |
+| ---- | ----------- |
+| `GET /project/{p}/resources` | List the resources of a project |
+| `POST /project/{p}/resources` | Create a new resource in a project |
+| `GET /project/{p}/resource/{res} | Get a single resource of a project |
+| `PUT /project/{p}/resource/{res} | Update a resource of a project | 
+| `DELETE /project/{p}/resource/{res} | Delete a resource of a project | 
+
+#### Resources Assignment in R/DataSHIELD
+
+
+| REST | Description |
+| ---- | ----------- |
+| `PUT /r/session/{s}/symbol/{smbl}/_resource?name={res}` | Assign a resource object to symbol in the R session |
+| `PUT /datashield/session/{s}/symbol/{smbl}/_resource?name={res}` | Assign a resource object to symbol in the DataSHIELD session |
+| `` |  |
+*TODO*
 
 ### UI Mockups
 
