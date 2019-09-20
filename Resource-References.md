@@ -15,6 +15,7 @@
     * [Accessing a Computation Resource](#accessing-a-computation-resource)
     * [Resource Resolvers](#resource-resolvers)
   * [Plugins](#plugins)
+    * [Resource Service](#resource-service)
   * [Web Services](#web-services)
   * [UI Mockups](#ui-mockups)
 * [Test/Demo Plan](#testdemo-plan)
@@ -78,8 +79,8 @@ The resource interface is rather minimalistic as it only needs to:
 * be convertible into a URL,
 * have (optional) credentials when authentication applies.
 
-| Property/Function | Description |
-| ----------------- | ----------- |
+| Property/Method | Description |
+| --------------- | ----------- |
 | `String: name`   | Unique name in the project where it is defined |
 | `String: type` | A (optional) type name that can be used by R to interpret the format of the data described by the resource, see [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object) |
 | `Credentials: getCredentials()` | Authentication info, see [Credentials](#credentials) |
@@ -278,6 +279,8 @@ Default types that will be provided by Opal:
 * SSH connection
 
 Example of a resource plugin will be based on Amazon Web Services S3 file store.
+
+#### Resource Service
 
 The *Resource Plugin* is based on the *ResourceService* interface that is a factory of *Resource* objects.
 
