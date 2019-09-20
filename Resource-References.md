@@ -191,7 +191,7 @@ Let's call *Resolver* the R6 base class:
 
 | R6 Function | Description |
 | ----------- | ----------- |
-| `isForURL(x)`  | Test whether the resource `x` can be handled by the resolver (function used by the resolver registry to find which one applies) |
+| `isFor(x)`  | Test whether the resource `x` can be handled by the resolver (function used by the resolver registry to find which one applies) |
 | `downloadFile(x, fileext = "")` | From a resource `x`, get the data from the URL into a file with provided file extension |
 | `asDataFrame(x, row.names = NULL, optional = FALSE, ...)` | Coerce the resource `x` to a data frame |
 | `getClient(x)` | Get the client object from the resource `x` |
