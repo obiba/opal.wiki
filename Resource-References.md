@@ -191,6 +191,36 @@ We then need to have in R two types of resolver:
 * _scheme resolver_, for driving the data retrieval, 
 * _data type resolver_, for driving the data transformations.
 
+The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package.
+
+```
+# make a data.frame from a 'csv' resource
+as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
+  # find scheme resolver
+  resolver <- resourcer::resolve(x)
+  if (is.null(resolver)) {
+    stop("No scheme resolver found:", x)
+  }
+  # make resolver object download the data as a file
+  filepath <- resolver$downloadFile(fileext = ".csv")
+  # coerce file data to a data.frame
+  utils::read.csv(filepath)
+}
+
+# register a opal resolver
+resourcer::registerResolver(OpalResolver$new())
+
+# make a csv file resource on a opal server
+res <- new.env()
+res$name <- "CNSIM1"
+res$uri <- "opal+https://opal-demo.obiba.org/ws/files/data/sample.csv"
+res$secret <- "WTxCVpOy3dbNYwQbEAzQrPV2KZQFeQCa"
+class(res) <- c("resource", "csv")
+
+# coerce the csv file in the opal server to a data.frame
+df <- as.data.frame(x)
+```
+
 ### Plugins
 
 Opal has a plugin architecture that allows to extend some of its features (import/export format for instance). A new type of plugin can be defined, *Resource Plugin*, which purpose is to declare a new type of resource:
