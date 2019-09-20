@@ -222,10 +222,10 @@ The data format resolver will make use of the [S3 method dispatch system](http:/
 
 The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package.
 
-Let's call *Resolver* the R6 base class which public functions would be:
+Let's call *ResourceResolver* the R6 base class which public functions would be:
 
-| Resolver class Function | Description |
-| ----------------------- | ----------- |
+| *ResourceResolver* Function | Description |
+| --------------------------- | ----------- |
 | `isFor(x)`  | Test whether the resource `x` can be handled by the resolver (function used by the resolver registry to find which one applies) |
 | `downloadFile(x, fileext = "")` | From a resource `x`, get the data from the URL into a file with provided file extension |
 | `asDataFrame(x, row.names = NULL, optional = FALSE, ...)` | Coerce the resource `x` to a data frame |
