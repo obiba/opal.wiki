@@ -185,6 +185,19 @@ We then need to have in R two types of resolver:
 
 The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package.
 
+Let's call *Resolver* the R6 base class:
+
+| R6 Function | Description |
+| ----------- | ----------- |
+| `isForURL(x)`  | Test whether the resource `x` can be handled by the resolver (function used by the resolver registry to find which one applies) |
+| `downloadFile(x, fileext = "")` | From a resource `x`, get the data from the URL into a file with provided file extension |
+| `asDataFrame(x)` | Coerce the resource `x` to a data frame |
+| `getClient(x)` | Get the client object from the resource `x` |
+
+This base class is to be inherited by specialized resource resolver implementations: *OpalResolver* for instance will download a file from the Opal file system, or could directly produce a data frame from a table or from the downloaded file, or could return a `opal` client object using the `opalr` package.
+
+Example of usage:
+
 ```
 # make a data.frame from a 'csv' resource
 as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
@@ -193,10 +206,8 @@ as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
   if (is.null(resolver)) {
     stop("No URL scheme resolver found for ", x$url)
   }
-  # make resolver object download the data as a file
-  filepath <- resolver$downloadFile(fileext = ".csv")
   # coerce file data to a data.frame
-  utils::read.csv(filepath)
+  resolver$asDataFrame()
 }
 
 # register a opal resolver
@@ -223,7 +234,7 @@ res <- structure(
 
 # coerce the csv file in the opal server to a data.frame
 # (this section is a assignment operation triggered by the R client)
-df <- as.data.frame(res)
+df <- asDataFrame(res)
 ```
 
 Here is a list of R packages that can help in the implementation of the URL scheme resolvers:
