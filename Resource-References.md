@@ -81,8 +81,8 @@ The resource interface is rather minimalistic as it only needs to:
 | Property/Function | Description |
 | ----------------- | ----------- |
 | `name`   | Unique name in the project where it is defined |
-| `type` | A (optional) type name that can be used by R to interpret the data accessible by the resource, see *Coerce a resource to a R object* |
-| `credentials` | Authentication info, see *Credentials* |
+| `type` | A (optional) type name that can be used by R to interpret the data accessible by the resource, see [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object) |
+| `credentials` | Authentication info, see [Credentials](#credentials) |
 | `toURL()` | Get resource as a URL |
 
 #### Credentials
