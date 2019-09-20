@@ -109,12 +109,15 @@ A DataSHIELD user can have permission to see dataset's meta-data (the data dicti
 When a resource is assigned to a R server session, a object of class *resource* is created by Opal, with eventually an additional class specification to inform R about the type of the data made accessible by the resource.
 
 ```
-res <- new.env()
-class(res) <- c("resource", "cram")
-res$name <- "NA19462.final.cram"
-res$url <- "s3://1000genomes/1000G_2504_high_coverage/data/ERR3239775/NA19462.final.cram"
-res$identity <- "awsaccountid"
-res$secret <- "awssecret"
+res <- structure(
+  list(
+    name = "NA19462.final.cram",
+    url = "s3://1000genomes/1000G_2504_high_coverage/data/ERR3239775/NA19462.final.cram",
+    identity = "awsaccountid",
+    secret = "awssecret"
+  ),
+  class = c("resource", "cram")
+)
 ```
 
 #### Coercing a Resource to a R Object
@@ -125,12 +128,15 @@ For instance if the resource represents a SQL table, it should be possible to ma
 
 ```
 # resource to SQL table in a MySQL database
-res <- new.env()
-res$name <- "CNSIM1"
-res$url <- "mysql://example.org/datashield/table"
-res$identity <- "dbuser"
-res$secret <- "dbpassword"
-class(res) <- c("resource", "sqltable")
+res <- structure(
+  list(
+    name = "CNSIM1",
+    url = "mysql://db.example.org/datashield/table",
+    identity = "dbuser",
+    secret = "dbpassword"
+  ),
+  class = c("resource", "sqltable")
+)
 
 # coerce function to data.frame
 as.data.frame.sqltable <- function(x, row.names = NULL, optional = FALSE, ...) {
@@ -175,7 +181,7 @@ Then the R object class would be `csv` because we want to be able to coerce the 
 We then need to have in R two types of resolver:
 
 * _URL scheme resolver_, for driving the data retrieval, 
-* _data type resolver_, for driving the data transformations.
+* _data format resolver_, for driving the data transformations.
 
 The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package.
 
@@ -206,11 +212,14 @@ resourcer::registerResolver(S3Resolver$new())        # s3
 
 # make a csv file resource on a opal server 
 # (this section is to be done by opal at resource assignment time)
-res <- new.env()
-res$name <- "CNSIM1"
-res$url <- "opal+https://opal-demo.obiba.org/ws/files/data/sample.csv"
-res$secret <- "WTxCVpOy3dbNYwQbEAzQrPV2KZQFeQCa"
-class(res) <- c("resource", "csv")
+res <- structure(
+  list(
+    name = "CNSIM1",
+    url = "opal+https://opal-demo.obiba.org/ws/files/data/CNSIM1.csv",
+    secret = "WTxCVpOy3dbNYwQbEAzQrPV2KZQFeQCa"
+  ),
+  class = c("resource", "csv")
+)
 
 # coerce the csv file in the opal server to a data.frame
 # (this section is a assignment operation triggered by the R client)
