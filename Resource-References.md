@@ -193,7 +193,7 @@ Let's call *Resolver* the R6 base class:
 | ----------- | ----------- |
 | `isForURL(x)`  | Test whether the resource `x` can be handled by the resolver (function used by the resolver registry to find which one applies) |
 | `downloadFile(x, fileext = "")` | From a resource `x`, get the data from the URL into a file with provided file extension |
-| `asDataFrame(x)` | Coerce the resource `x` to a data frame |
+| `asDataFrame(x, row.names = NULL, optional = FALSE, ...)` | Coerce the resource `x` to a data frame |
 | `getClient(x)` | Get the client object from the resource `x` |
 
 This base class is to be inherited by specialized resource resolver implementations: *OpalResolver* for instance will download a file from the Opal file system, or could directly produce a data frame from a table or from the downloaded file, or could return a `opal` client object using the `opalr` package.
@@ -209,7 +209,7 @@ as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
     stop("No URL scheme resolver found for ", x$url)
   }
   # coerce resource data to a data.frame
-  resolver$asDataFrame(x)
+  resolver$asDataFrame(x, row.names = row.names, optional = optional, ...)
 }
 
 # register a opal resolver
