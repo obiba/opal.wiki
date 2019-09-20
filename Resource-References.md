@@ -249,7 +249,7 @@ Here is a list of R packages that can help in the implementation of the URL sche
 | `opal+https` | `opalr` |
 | ...          | ... |
 
-The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently be used to extract the scheme, host, port, path, query, etc. elements.
+The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently used to extract the scheme, host, port, path, query, etc. elements.
 
 
 ### Plugins
