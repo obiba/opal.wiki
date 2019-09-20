@@ -112,7 +112,7 @@ When a resource is assigned to a R server session, a object of class *resource* 
 res <- new.env()
 class(res) <- c("resource", "cram")
 res$name <- "NA19462.final.cram"
-res$uri <- "s3://1000genomes/1000G_2504_high_coverage/data/ERR3239775/NA19462.final.cram"
+res$url <- "s3://1000genomes/1000G_2504_high_coverage/data/ERR3239775/NA19462.final.cram"
 res$identity <- "awsaccountid"
 res$secret <- "awssecret"
 ```
@@ -141,7 +141,7 @@ For instance if the resource represents a SQL table, it should be possible to ma
 # resource to SQL table in a MySQL database
 res <- new.env()
 res$name <- "CNSIM1"
-res$uri <- "mysql://example.org/datashield/table"
+res$url <- "mysql://example.org/datashield/table"
 res$identity <- "dbuser"
 res$secret <- "dbpassword"
 class(res) <- c("resource", "sqltable")
@@ -199,7 +199,7 @@ as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
   # find scheme resolver
   resolver <- resourcer::resolve(x)
   if (is.null(resolver)) {
-    stop("No scheme resolver found:", x)
+    stop("No URL scheme resolver found for ", x$url)
   }
   # make resolver object download the data as a file
   filepath <- resolver$downloadFile(fileext = ".csv")
@@ -213,7 +213,7 @@ resourcer::registerResolver(OpalResolver$new())
 # make a csv file resource on a opal server (this section is to be done by opal at resource assignment time)
 res <- new.env()
 res$name <- "CNSIM1"
-res$uri <- "opal+https://opal-demo.obiba.org/ws/files/data/sample.csv"
+res$url <- "opal+https://opal-demo.obiba.org/ws/files/data/sample.csv"
 res$secret <- "WTxCVpOy3dbNYwQbEAzQrPV2KZQFeQCa"
 class(res) <- c("resource", "csv")
 
