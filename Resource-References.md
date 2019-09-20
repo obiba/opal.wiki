@@ -206,8 +206,8 @@ as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
   if (is.null(resolver)) {
     stop("No URL scheme resolver found for ", x$url)
   }
-  # coerce file data to a data.frame
-  resolver$asDataFrame()
+  # coerce resource data to a data.frame
+  resolver$asDataFrame(x)
 }
 
 # register a opal resolver
@@ -234,7 +234,7 @@ res <- structure(
 
 # coerce the csv file in the opal server to a data.frame
 # (this section is a assignment operation triggered by the R client)
-df <- asDataFrame(res)
+df <- as.data.frame(res)
 ```
 
 Here is a list of R packages that can help in the implementation of the URL scheme resolvers:
