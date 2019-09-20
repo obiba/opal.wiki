@@ -108,7 +108,7 @@ A DataSHIELD user can have permission to see dataset's meta-data (the data dicti
 
 When a resource is assigned to a R server session, a object of class *resource* is created by Opal, with eventually an additional class specification to inform R about the type of the data made accessible by the resource.
 
-```
+```r
 res <- structure(
   list(
     name = "NA19462.final.cram",
@@ -126,7 +126,7 @@ If a R class more specific than *resource* is defined, it may be possible to coe
 
 For instance if the resource represents a SQL table, it should be possible to make a data.frame over it by calling `as.data.frame()` function.
 
-```
+```r
 # resource to SQL table in a MySQL database
 res <- structure(
   list(
@@ -200,7 +200,7 @@ This base class is to be inherited by specialized resource resolver implementati
 
 Example of usage:
 
-```
+```r
 # make a data.frame from a 'csv' resource
 as.data.frame.csv <- function(x, row.names = NULL, optional = FALSE, ...) {
   # find scheme resolver
