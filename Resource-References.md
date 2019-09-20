@@ -13,6 +13,9 @@
   * [Plugins](#plugins)
     * [Resource Service](#resource-service)
   * [Web Services](#web-services)
+    * [Resource Plugin Web Services](#resource-plugin-web-services)
+    * [Project Resources Web Services](#project-resources-web-services)
+    * [Resources R/DataSHIELD Assignment Web Services](#resources-rdatashield-assignment-web-services)
   * [UI Mockups](#ui-mockups)
   * [R/DataSHIELD](#rdatashield)
     * [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object)
@@ -144,7 +147,7 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 | `GET /resource-plugin/{p}` | Get a resource plugin |
 | `GET /resource-plugin/{p}/form` | Get the schema-form of a resource plugin |
 
-#### Project Resources Management Web Services
+#### Project Resources Web Services
 
 | REST | Description |
 | ---- | ----------- |
@@ -154,15 +157,12 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 | `PUT /project/{p}/resource/{res} | Update a resource of a project | 
 | `DELETE /project/{p}/resource/{res} | Delete a resource of a project | 
 
-#### Resources Assignment in R/DataSHIELD
-
+#### Resources R/DataSHIELD Assignment Web Services 
 
 | REST | Description |
 | ---- | ----------- |
 | `PUT /r/session/{s}/symbol/{smbl}/_resource?name={res}` | Assign a resource object to symbol in the R session |
 | `PUT /datashield/session/{s}/symbol/{smbl}/_resource?name={res}` | Assign a resource object to symbol in the DataSHIELD session |
-| `` |  |
-*TODO*
 
 ### UI Mockups
 
