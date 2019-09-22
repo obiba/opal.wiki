@@ -336,11 +336,13 @@ res <- resourcer::newResource(
 
 # get ssh client from resource object
 resolver <- SshResolver$new()
-session <- resolver$getClient(res) # does a ssh::ssh_connect()
+client <- resolver$newClient(res) # does a ssh::ssh_connect()
 
 # use ssh (see examples https://ropensci.org/technotes/2018/06/12/ssh-02/)
+session <- client$getConnection()
 ssh::ssh_exec_internal(session, command = "ls")
-ssh::ssh_disconnect(session)
+
+client$close() # does ssh::ssh_disconnect(session)
 ```
 
 Here is a list of R packages that can help in the implementation of the URL scheme resolvers:
