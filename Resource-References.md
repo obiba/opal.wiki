@@ -270,7 +270,7 @@ This base class is to be inherited by specialized resource resolver implementati
 
 The *resourcer* package will also expose some functions:
 
-| *resolver* package Function | Description |
+| *resourcer* package Function | Description |
 | --------------------------- | ----------- |
 | `newResource(name, url, identity, secret, class)` | Create a `structure` object which main class attribute is "resource" |
 | `registerResolver(x)` | Register a *Resolver* object (create the registry object if it does not exists) |
