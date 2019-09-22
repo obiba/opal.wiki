@@ -253,9 +253,18 @@ Let's call *ResourceResolver* the R6 base class which public functions would be:
 | *ResourceResolver* Function | Description |
 | --------------------------- | ----------- |
 | `isFor(x)`  | Test whether the resource `x` can be handled by the resolver (function used by the resolver registry to find which one applies) |
-| `downloadFile(x, fileext = "")` | From a resource `x`, get the data from the URL into a file with provided file extension |
-| `asDataFrame(x, row.names = NULL, optional = FALSE, ...)` | Coerce the resource `x` to a data frame |
-| `getClient(x)` | Get the client object from the resource `x`, it can be a connection to a file, a database or a remote application |
+| `newClient(x)` | Create a *ResourceClient* object from the resource `x` |
+
+The *ResourceResolver* is a factory of *ResourceClient*:
+
+| *ResourceClient* Function | Description |
+| --------------------------- | ----------- |
+| `getResource()`  | Get the resource |
+| `downloadFile(fileext = "")` | From the resource, get the data from the URL into a file with provided file extension |
+| `asDataFrame(row.names = NULL, optional = FALSE, ...)` | Coerce the resource to a data frame |
+| `getConnection()` | Get the raw connection object that is wrapped. It can be a connection to a file, a database or a remote application |
+| `close()` | Close the connection with the resource |
+
 
 This base class is to be inherited by specialized resource resolver implementations: *OpalResolver* for instance will download a file from the Opal file system, or could directly produce a data frame from a table or from the downloaded file, or could return a `opal` client object using the `opalr` package.
 
@@ -280,7 +289,10 @@ as.data.frame.resource <- function(x, row.names = NULL, optional = FALSE, ...) {
     stop("No URL scheme resolver found for ", x$url)
   }
   # coerce resource data to a data.frame
-  resolver$asDataFrame(x, row.names = row.names, optional = optional, ...)
+  client <- resolver$newClient(x)
+  df <- client$asDataFrame(row.names = row.names, optional = optional, ...)
+  client$close()
+  df
 }
 
 # register a opal resolver
