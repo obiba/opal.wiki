@@ -51,7 +51,7 @@ Being able to access big or complex datasets, without facing the limitations of 
 | 2   | data manager  | applies permissions on a resource | by selecting the resource, subject type and name and level of permission | access to the resource is restricted |
 | 3 | R/DataSHIELD user | assigns a resource to a R/DataSHIELD session | by specifying the project's resource unique name | the resource can be used in the R server to perform analysis |
 | 4 | developer       | defines a new type of resource, with its form | by developing a resource plugin | new types of resources can be created |
-| 5 | R/DataSHIELD developer | makes use of a new type of resource | by developing some R code that extends the concepts associated to the resource | new type of resources can be used to access data or performing computations | 
+| 5 | R/DataSHIELD developer | makes use of a new type of resource | by developing some R code that extends the concepts associated to the resource | new type of resources can be used to access data or performing computations |
 
 ## Scope
 
@@ -95,7 +95,7 @@ The resource interface is rather minimalistic as it only needs to:
 
 Despite it is possible to include in the URL [the user info](https://tools.ietf.org/html/rfc3986#section-3.2.1) segment in the form of `user:password` it is strongly not recommended to do this for obvious security reasons. If authentication is required for accessing a resource, the credentials will be stored aside of the URL. Then a DataSHIELD user having a restricted access to the resource, will be able to read the URL but not the associated credentials.
 
-The credentials that are supported are defined by the pair: 
+The credentials that are supported are defined by the pair:
 
 | Property | Description |
 | -------- | ----------- |
@@ -108,9 +108,9 @@ Because several resources can be involved an analysis pipeline (e.g. a computati
 
 #### Permissions
 
-A DataSHIELD user can have permission to see dataset's meta-data (the data dictionary) but not the individual level data. 
+A DataSHIELD user can have permission to see dataset's meta-data (the data dictionary) but not the individual level data.
 
-For a resource, an equivalent permission would be to see the URL of the resource and its meta-data (if there are some, e.g. file size) but not the associated credentials. 
+For a resource, an equivalent permission would be to see the URL of the resource and its meta-data (if there are some, e.g. file size) but not the associated credentials.
 
 | Resource permission | Description |
 | ------------------- | ----------- |
@@ -172,10 +172,10 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 | `GET /project/{p}/resources` | List the resources of a project |
 | `POST /project/{p}/resources` | Create a new resource in a project |
 | `GET /project/{p}/resource/{res}` | Get a single resource of a project |
-| `PUT /project/{p}/resource/{res}` | Update a resource of a project | 
-| `DELETE /project/{p}/resource/{res}` | Delete a resource of a project | 
+| `PUT /project/{p}/resource/{res}` | Update a resource of a project |
+| `DELETE /project/{p}/resource/{res}` | Delete a resource of a project |
 
-#### Resources R/DataSHIELD Assignment Web Services 
+#### Resources R/DataSHIELD Assignment Web Services
 
 | REST | Description |
 | ---- | ----------- |
@@ -184,8 +184,15 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 
 ### UI Mockups
 
-*Web UI for managing resources manually*
+Resources are defined by project.
 
+#### List Resources
+
+[[/images/resources-list.png|Resources list]]
+
+#### Add/Edit Resource
+
+[[/images/add-resource.png|Add resource]]
 
 ### R/DataSHIELD
 
@@ -238,7 +245,7 @@ as.data.frame(res)
 
 Another example could be a resource that describes a file (to be downloaded or read locally) and make a data.frame using one of the readers provided by [tidyverse](https://www.tidyverse.org/).
 
-The data.frame is a generic type. A resource could also be coerced to a domain specific type, such as a [Bioconductor Expression Set](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf) in a function `as.ExpressionSet()`. 
+The data.frame is a generic type. A resource could also be coerced to a domain specific type, such as a [Bioconductor Expression Set](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf) in a function `as.ExpressionSet()`.
 
 #### Accessing a Computation Resource
 
@@ -246,7 +253,7 @@ A resource does not necessarily represent data. It can also represent a shell co
 
 ##### Shell Command
 
-For example, a omic analysis is using the [plink](https://www.cog-genomics.org/plink) command to delegate data computation. This command can be launched locally if the *plink* command exists locally and if the input file(s) are also available locally. In which case the *plink* resource could be declared as: 
+For example, a omic analysis is using the [plink](https://www.cog-genomics.org/plink) command to delegate data computation. This command can be launched locally if the *plink* command exists locally and if the input file(s) are also available locally. In which case the *plink* resource could be declared as:
 
 `shell:/work/dir?exec=plink,bcftools,ls`
 
@@ -275,7 +282,7 @@ We then need to have in R two types of resolver:
 
 The data format resolver will make use of the [S3 method dispatch system](http://adv-r.had.co.nz/S3.html), like with the `as.*()` functions.
 
-The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package. 
+The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package.
 
 Let's call *ResourceResolver* the R6 base class which public functions would be:
 
@@ -324,7 +331,7 @@ as.data.frame.resource <- function(x, row.names = NULL, optional = FALSE, ...) {
 }
 
 # register a opal resolver
-# (this section is to be done automatically when the package containing 
+# (this section is to be done automatically when the package containing
 # the OpalResolver class is loaded)
 resourcer::registerResolver(OpalResolver$new())      # opal+https
 # other resolvers
@@ -334,7 +341,7 @@ resourcer::registerResolver(SqlTableResolver$new())  # mysql, mariadb or postgre
 resourcer::registerResolver(S3Resolver$new())        # s3
 # etc.
 
-# make a csv file resource on a opal server 
+# make a csv file resource on a opal server
 # (this section is to be done by opal at resource assignment time)
 res <- resourcer::newResource(
   name = "CNSIM1",
@@ -352,7 +359,7 @@ df <- as.data.frame(res)
 Another example of usage, that explicitly use the connection object:
 
 ```r
-# make an application resource on a ssh server 
+# make an application resource on a ssh server
 # (this section is to be done by opal at resource assignment time)
 res <- resourcer::newResource(
   name = "supercomp1",
