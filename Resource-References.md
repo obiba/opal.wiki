@@ -18,6 +18,7 @@
     * [Resources R/DataSHIELD Assignment Web Services](#resources-rdatashield-assignment-web-services)
   * [UI Mockups](#ui-mockups)
   * [R/DataSHIELD](#rdatashield)
+    * [Resource Object](#resource-object)
     * [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object)
     * [Accessing a Computation Resource](#accessing-a-computation-resource)
     * [Resource Resolvers](#resource-resolvers)
@@ -171,7 +172,11 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 
 ### R/DataSHIELD
 
-When a resource is assigned to a R server session, a object of class *resource* is created by Opal, with eventually an additional class specification to inform R about the type of the data made accessible by the resource.
+This section describes some R/DataSHIELD use cases and how R code can be structured to formalize the resources and the usage that can be made of it in a flexible way.
+
+#### Resource Object
+
+When a resource is assigned to a R server session, an object of class *resource* is created by Opal, with eventually an additional class specification to inform R about the type of the data made accessible by the resource.
 
 ```r
 res <- structure(
@@ -185,13 +190,20 @@ res <- structure(
 )
 ```
 
+This resource object has all the information for establishing a connection and for making use of the resource.
+
 #### Coercing a Resource to a R Object
 
-If a R class more specific than *resource* is defined, it may be possible to coerce the *resource* to a domain specific R object. This can be achieved by using the S3 class system, usually through the extension of `as.*()` functions.
+When relevant it may be possible to coerce the *resource* to a domain specific R object. This can be achieved by using the S3 class system, usually applied through the extension of `as.*()` functions.
 
 For instance if the resource represents a SQL table, it should be possible to make a data.frame over it by calling `as.data.frame()` function.
 
 ```r
+# S3 function that coerce from a resource as a data.frame
+as.data.frame.resource <- function(res) {
+  # ...
+}
+
 # resource to SQL table in a MySQL database
 res <- structure(
   list(
@@ -203,7 +215,7 @@ res <- structure(
   class = c("resource", "sqltable")
 )
 
-# coerce function from resource to data.frame
+# coerce the resource to a SQL table as a data.frame
 as.data.frame(res)
 ```
 
@@ -246,7 +258,7 @@ We then need to have in R two types of resolver:
 
 The data format resolver will make use of the [S3 method dispatch system](http://adv-r.had.co.nz/S3.html), like with the `as.*()` functions.
 
-The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package.
+The scheme resolvers could be managed by a resolver registry. This registry and the resolvers could be implemented as [R6 classes](https://r6.r-lib.org/articles/Introduction.html) and defined in a *resourcer* package. 
 
 Let's call *ResourceResolver* the R6 base class which public functions would be:
 
@@ -265,7 +277,6 @@ The *ResourceResolver* is a factory of *ResourceClient*:
 | `getConnection()` | Get the raw connection object that is wrapped. It can be a connection to a file, a database or a remote application |
 | `close()` | Close the connection with the resource |
 
-
 This base class is to be inherited by specialized resource resolver implementations: *OpalResolver* for instance will download a file from the Opal file system, or could directly produce a data frame from a table or from the downloaded file, or could return a `opal` client object using the `opalr` package.
 
 The *resourcer* package will also expose some functions:
@@ -277,7 +288,7 @@ The *resourcer* package will also expose some functions:
 | `resolveResource(x)` | Find the *Resolver* object in the registry that is for the resource object `x` |
 
 
-Example of usage, that turns a remote file stored in a application to a data.frame:
+Example of usage, that turns a remote file stored in an application to a data.frame:
 
 ```r
 # make a data.frame from a resource
@@ -342,10 +353,11 @@ client <- resolver$newClient(res) # does a ssh::ssh_connect()
 session <- client$getConnection()
 ssh::ssh_exec_internal(session, command = "ls")
 
+# release connection
 client$close() # does ssh::ssh_disconnect(session)
 ```
 
-Here is a list of R packages that can help in the implementation of the URL scheme resolvers:
+Here is a list of R packages that can help in the implementation of some URL scheme resolvers:
 
 | URL Scheme   | R Package |
 | ------------ | --------- |
