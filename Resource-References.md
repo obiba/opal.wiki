@@ -192,6 +192,10 @@ Resources are defined by project.
 
 [[/images/resources-list.png|Resources list]]
 
+Operations can be performed in batch when selecting several resources.
+
+[[/images/resources-list-select.png|Resources list]]
+
 #### Add/Edit Resource
 
 [[/images/add-resource.png|Add resource]]
