@@ -194,7 +194,7 @@ This resource object has all the information for establishing a connection and f
 
 #### Coercing a Resource to a R Object
 
-When relevant it may be possible to coerce the *resource* to a domain specific R object. This can be achieved by using the S3 class system, usually applied through the extension of `as.*()` functions.
+When relevant it may be possible to coerce the *resource* to a domain specific R object. This can be achieved by using the [S3 class system](http://adv-r.had.co.nz/S3.html), usually applied through the extension of `as.*()` functions.
 
 For instance if the resource represents a SQL table, it should be possible to make a data.frame over it by calling `as.data.frame()` function.
 
@@ -361,13 +361,13 @@ Here is a list of R packages that can help in the implementation of some URL sch
 
 | URL Scheme   | R Package |
 | ------------ | --------- |
-| `s3`         | `aws.s3`  |
-| `ssh`        | `ssh` |
-| `scp`        | `ssh` |
-| `mysql`      | `DBI`, `RMySQL` |
-| `mongodb`    | `nodbi`, `mongolite` |
-| `https`      | `httr` |
-| `opal+https` | `opalr` |
+| `s3`         | [aws.s3](https://www.rdocumentation.org/packages/aws.s3)  |
+| `ssh`        | [ssh](https://www.rdocumentation.org/packages/ssh) |
+| `scp`        | [ssh](https://www.rdocumentation.org/packages/ssh) |
+| `mysql`      | [DBI](https://www.rdocumentation.org/packages/DBI), [RMySQL](https://www.rdocumentation.org/packages/RMySQL) |
+| `mongodb`    | [nodbi](https://www.rdocumentation.org/packages/nodbi), [mongolite](https://www.rdocumentation.org/packages/mongolite) |
+| `https`      | [httr](https://www.rdocumentation.org/packages/httr) |
+| `opal+https` | [opalr](https://www.rdocumentation.org/packages/opalr) |
 | ...          | ... |
 
 The `httr` package has a function for parsing URLs, [parse_url()](https://www.rdocumentation.org/packages/httr/versions/1.4.1/topics/parse_url), which can be conveniently used to extract the scheme, host, port, path, query, etc. elements.
