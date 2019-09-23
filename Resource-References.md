@@ -297,7 +297,7 @@ as.data.frame.resource <- function(x, row.names = NULL, optional = FALSE, ...) {
   # find scheme resolver
   resolver <- resourcer::resolveResource(x)
   if (is.null(resolver)) {
-    stop("No URL scheme resolver found for ", x$url)
+    stop("No resource resolver found for ", x$url)
   }
   # coerce resource data to a data.frame
   client <- resolver$newClient(x)
