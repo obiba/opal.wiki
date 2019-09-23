@@ -108,7 +108,23 @@ Because several resources can be involved an analysis pipeline (e.g. a computati
 
 #### Permissions
 
-A DataSHIELD user can have permission to see dataset's meta-data (the data dictionary) but the individual level data. For a resource, an equivalent permission would be to see the URL of the resource and its meta-data (if there are some, e.g. file size) but not the associated credentials.
+A DataSHIELD user can have permission to see dataset's meta-data (the data dictionary) but not the individual level data. 
+
+For a resource, an equivalent permission would be to see the URL of the resource and its meta-data (if there are some, e.g. file size) but not the associated credentials. 
+
+| Resource permission | Description |
+| ------------------- | ----------- |
+| `View meta-data`    | Read only permission without access to the resource's credentials (DataSHIELD compliant permission) |
+| `View`              | Read only permission without restriction |
+| `Administrate`      | Edit and delete permissions |
+
+To use the files stored in the Opal file system, similar permissions need to be applied: see file names, list directory content, but do not download file. Currently a user has all or no permission on a file directory and its content.
+
+| File permission     | Description |
+| ------------------- | ----------- |
+| `View meta-data`    | Read only permission without download (DataSHIELD compliant permission) |
+| `View`              | Read only permission without restriction |
+| `Administrate`      | Edit and delete permissions |
 
 
 ### Plugins
