@@ -17,6 +17,8 @@
     * [Project Resources Web Services](#project-resources-web-services)
     * [Resources R/DataSHIELD Assignment Web Services](#resources-rdatashield-assignment-web-services)
   * [UI Mockups](#ui-mockups)
+    * [List Resources](#list-resources)
+    * [Add/Edit Resource](#addedit-resource)
   * [R/DataSHIELD](#rdatashield)
     * [Resource Object](#resource-object)
     * [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object)
