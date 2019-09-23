@@ -21,7 +21,7 @@
     * [Resource Object](#resource-object)
     * [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object)
     * [Accessing a Computation Resource](#accessing-a-computation-resource)
-    * [Resource Resolvers](#resource-resolvers)
+    * [Resource Resolvers and Clients](#resource-resolvers-and-clients)
 * [Test/Demo Plan](#testdemo-plan)
 * [Unresolved Issues](#unresolved-issues)
 
@@ -249,7 +249,7 @@ Then the R object class would be `csv` because we want to be able to coerce the 
 
 `opal+https://opal-demo.obiba.org/ws/files/data/sample.csv`.
 
-#### Resource Resolvers
+#### Resource Resolvers and Clients
 
 We then need to have in R two types of resolver:
 
