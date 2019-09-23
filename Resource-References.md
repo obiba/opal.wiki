@@ -379,7 +379,10 @@ res <- resourcer::newResource(
 resolver <- SshResolver$new()
 client <- resolver$newClient(res) # does a ssh::ssh_connect()
 
-# use ssh (see examples https://ropensci.org/technotes/2018/06/12/ssh-02/)
+# SshClient has some additional functions
+files <- client$exec("ls") # exec 'cd /work/dir && ls'
+
+# or use ssh package directly (see examples https://ropensci.org/technotes/2018/06/12/ssh-02/)
 session <- client$getConnection()
 ssh::ssh_exec_internal(session, command = "ls")
 
