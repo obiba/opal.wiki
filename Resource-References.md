@@ -261,7 +261,7 @@ The *ResourceResolver* is a factory of *ResourceClient*:
 | --------------------------- | ----------- |
 | `getResource()`  | Get the resource |
 | `downloadFile(fileext = "")` | From the resource, get the data from the URL into a file with provided file extension |
-| `asDataFrame(row.names = NULL, optional = FALSE, ...)` | Coerce the resource to a data frame |
+| `asDataFrame(...)` | Coerce the resource to a data frame |
 | `getConnection()` | Get the raw connection object that is wrapped. It can be a connection to a file, a database or a remote application |
 | `close()` | Close the connection with the resource |
 
