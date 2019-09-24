@@ -370,8 +370,7 @@ resourcer::registerResolver(S3Resolver$new())        # s3
 # (this section is to be done by opal at resource assignment time)
 res <- resourcer::newResource(
   name = "CNSIM1",
-  url = "opal+https://opal-demo.obiba.org/ws/files/data/CNSIM1.csv",
-  identity = NULL,
+  url = "opal+https://opal-demo.obiba.org/ws/files/data/CNSIM1.csv"
   secret = "WTxCVpOy3dbNYwQbEAzQrPV2KZQFeQCa",
   class = "csv"
 )
@@ -390,8 +389,7 @@ res <- resourcer::newResource(
   name = "supercomp1",
   url = "ssh://server1.example.org/work/dir?exec=plink,ls",
   identity = "sshaccountid",
-  secret = "sshaccountpwd",
-  class = NULL
+  secret = "sshaccountpwd"
 )
 
 # get ssh client from resource object
