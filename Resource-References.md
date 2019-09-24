@@ -11,7 +11,7 @@
     * [Grouping Resources](#grouping-resources)
     * [Permissions](#permissions)
   * [Plugins](#plugins)
-    * [Resource Service](#resource-service)
+    * [Resource Factory Service](#resource-factory-service)
   * [Web Services](#web-services)
     * [Resource Plugin Web Services](#resource-plugin-web-services)
     * [Project Resources Web Services](#project-resources-web-services)
@@ -138,19 +138,19 @@ To use the files stored in the Opal file system, similar permissions need to be 
 * declare the type of the data being described by the resource (if applicable)
 * test the accessibility of the resource (if possible): get the meta-data (file size, timestamps etc.) or verify that credentials are valid (database or remote server connection)
 
-Default types that will be provided by Opal:
+Base types that will be implemented:
 
-* local files (special flavor for the ones stored in Opal's file system)
+* local files
+* files stored in Opal's file system
 * files accessible via HTTPS
 * files accessible via SCP
 * database connections (MySQL, MariaDB, PostgreSQL, MongoDB)
 * SSH connection
+* Amazon Web Services S3 file store
 
-Example of a resource plugin will be based on Amazon Web Services S3 file store.
+#### Resource Factory Service
 
-#### Resource Service
-
-The *Resource Plugin* is based on the *ResourceService* interface that is a factory of *Resource* objects.
+The *Resource Plugin* is based on the *ResourceFactoryService* interface that is a builder of *Resource* objects.
 
 | Method | Description |
 | ------ | ----------- |
@@ -161,6 +161,8 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 
 #### Resource Plugin Web Services
 
+Web services for the UI to get resource plugins details.
+
 | REST | Description |
 | ---- | ----------- |
 | `GET /resource-plugins` | List the resource plugins |
@@ -168,6 +170,8 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 | `GET /resource-plugin/{p}/form` | Get the schema-form of a resource plugin |
 
 #### Project Resources Web Services
+
+Web services to manage resources declared in a project.
 
 | REST | Description |
 | ---- | ----------- |
@@ -178,6 +182,8 @@ The *Resource Plugin* is based on the *ResourceService* interface that is a fact
 | `DELETE /project/{p}/resource/{res}` | Delete a resource of a project |
 
 #### Resources R/DataSHIELD Assignment Web Services
+
+Web services to make use of the resources in a R/DataSHIELD environment. The name of the resource is its fully qualified name (i.e. includes the project name): `<project>:<name>`.
 
 | REST | Description |
 | ---- | ----------- |
