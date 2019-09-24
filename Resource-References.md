@@ -146,6 +146,7 @@ Base types that will be implemented:
 * files accessible via SCP
 * database connections (MySQL, MariaDB, PostgreSQL, MongoDB)
 * SSH connection
+* Shell connection
 * Amazon Web Services S3 file store
 
 #### Resource Factory Service
@@ -390,7 +391,8 @@ client <- resolver$newClient(res) # does a ssh::ssh_connect()
 # SshClient has some additional functions
 files <- client$exec("ls") # exec 'cd /work/dir && ls'
 
-# or use ssh package directly (see examples https://ropensci.org/technotes/2018/06/12/ssh-02/)
+# or use ssh package directly 
+# (see examples https://ropensci.org/technotes/2018/06/12/ssh-02/)
 session <- client$getConnection()
 ssh::ssh_exec_internal(session, command = "ls")
 
@@ -405,6 +407,7 @@ Here is a list of R packages that can help in the implementation of some URL sch
 | `s3`         | [aws.s3](https://www.rdocumentation.org/packages/aws.s3)  |
 | `ssh`        | [ssh](https://www.rdocumentation.org/packages/ssh) |
 | `scp`        | [ssh](https://www.rdocumentation.org/packages/ssh) |
+| `shell`      | [sys](https://www.rdocumentation.org/packages/sys) |
 | `mysql`      | [DBI](https://www.rdocumentation.org/packages/DBI), [RMySQL](https://www.rdocumentation.org/packages/RMySQL) |
 | `mongodb`    | [nodbi](https://www.rdocumentation.org/packages/nodbi), [mongolite](https://www.rdocumentation.org/packages/mongolite) |
 | `https`      | [httr](https://www.rdocumentation.org/packages/httr) |
