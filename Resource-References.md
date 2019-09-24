@@ -191,11 +191,14 @@ Web services to make use of the resources in a R/DataSHIELD environment. The nam
 | `PUT /r/session/{s}/symbol/{smbl}/_resource?name={res}` | Assign a resource object to symbol in the R session |
 | `PUT /datashield/session/{s}/symbol/{smbl}/_resource?name={res}` | Assign a resource object to symbol in the DataSHIELD session |
 
+
 ### UI Mockups
 
 Resources are defined by project.
 
 #### List Resources
+
+In addition to the "Tables" tab in project main page, a new tab "Resources" is the place where project's resources are managed.
 
 [[/images/resources-list.png|Resources list]]
 
@@ -205,9 +208,16 @@ Operations can be performed in batch when selecting several resources.
 
 #### Add/Edit Resource
 
-The resource type choice is provided by the resource plugins. For each of them there is a schema-form that is to be used for getting the URL parameters (scheme, host, port, path segments and query). This parameters form allows to build a URL in a user friendly manner and to prevent the risk of malformed URLs. 
+The resource type choice is provided by the resource plugins. For each of them there is a schema-form that is to be used for getting the URL parameters (scheme, host, port, path segments and query). This parameters form allows to build a URL in a user friendly manner and to prevent the risk of malformed URLs.
+
+Example of a SQL table data resource:
 
 [[/images/add-resource.png|Add resource]]
+
+Example of a SSH computation resource:
+
+[[/images/add-resource2.png|Add resource 2]]
+
 
 ### R/DataSHIELD
 
@@ -391,7 +401,7 @@ client <- resolver$newClient(res) # does a ssh::ssh_connect()
 # SshClient has some additional functions
 files <- client$exec("ls") # exec 'cd /work/dir && ls'
 
-# or use ssh package directly 
+# or use ssh package directly
 # (see examples https://ropensci.org/technotes/2018/06/12/ssh-02/)
 session <- client$getConnection()
 ssh::ssh_exec_internal(session, command = "ls")
