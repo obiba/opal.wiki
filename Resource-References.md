@@ -204,6 +204,8 @@ Operations can be performed in batch when selecting several resources.
 
 #### Add/Edit Resource
 
+The resource type choice is provided by the resource plugins. For each of them there is a schema-form that is to be used for getting the URL parameters (scheme, host, port, path segments and query). This parameters form allows to build a URL in a user friendly manner and to prevent the risk of malformed URLs. 
+
 [[/images/add-resource.png|Add resource]]
 
 ### R/DataSHIELD
