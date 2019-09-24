@@ -51,9 +51,9 @@ Being able to access big or complex datasets, without facing the limitations of 
 | --- | ------------- | ------------- | ------------- | ------------- |
 | 1   | data manager  | registers a new resource | by filling a form in a project | resource is referenced |
 | 2   | data manager  | applies permissions on a resource | by selecting the resource, subject type and name and level of permission | access to the resource is restricted |
-| 3 | R/DataSHIELD user | assigns a resource to a R/DataSHIELD session | by specifying the project's resource unique name | the resource can be used in the R server to perform analysis |
+| 3 | R/DataSHIELD developer | makes use of a new type of resource | by developing some R code that extends the concepts associated to the resource | new type of resources can be used to access data or performing computations |
 | 4 | developer       | defines a new type of resource, with its form | by developing a resource plugin | new types of resources can be created |
-| 5 | R/DataSHIELD developer | makes use of a new type of resource | by developing some R code that extends the concepts associated to the resource | new type of resources can be used to access data or performing computations |
+| 5 | R/DataSHIELD user | assigns a resource to a R/DataSHIELD session | by specifying the project's resource unique name | the resource can be used in the R server to perform analysis |
 
 ## Scope
 
