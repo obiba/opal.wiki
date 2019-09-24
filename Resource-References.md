@@ -335,6 +335,7 @@ The *resourcer* package will also expose some functions:
 | `newResource(name, url, identity, secret, class)` | Create a `structure` object which main class attribute is "resource" |
 | `registerResolver(x)` | Register a *Resolver* object (create the registry object if it does not exists) |
 | `resolveResource(x)` | Find the *Resolver* object in the registry that is for the resource object `x` |
+| `newResourceClient(x)` | Shortcut function for finding a resource resolver and creating a resource client from a resource object `x` |
 
 
 Example of usage, that turns a remote file stored in an application to a data.frame:
@@ -356,8 +357,7 @@ as.data.frame.resource <- function(x, row.names = NULL, optional = FALSE, ...) {
 }
 
 # register a opal resolver
-# (this section is to be done automatically when the package containing
-# the OpalResolver class is loaded)
+# (this section is to done automatically when the package containing the resolver class is loaded)
 resourcer::registerResolver(OpalResolver$new())      # opal+https
 # other resolvers
 resourcer::registerResolver(SshResolver$new())       # ssh or scp
@@ -392,9 +392,11 @@ res <- resourcer::newResource(
   secret = "sshaccountpwd"
 )
 
+# (this section is to done automatically when the package containing the resolver class is loaded) 
+resourcer::registerResolver(SshResolver$new())
+
 # get ssh client from resource object
-resolver <- SshResolver$new()
-client <- resolver$newClient(res) # does a ssh::ssh_connect()
+client <- ressourcer::newResourceClient(res) # does a ssh::ssh_connect()
 
 # SshClient has some additional functions
 files <- client$exec("ls") # exec 'cd /work/dir && ls'
