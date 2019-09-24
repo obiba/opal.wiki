@@ -388,7 +388,7 @@ Another example of usage, that explicitly use the connection object:
 # (this section is to be done by opal at resource assignment time)
 res <- resourcer::newResource(
   name = "supercomp1",
-  url = "ssh://server1.example.org/work/dir",
+  url = "ssh://server1.example.org/work/dir?exec=plink,ls",
   identity = "sshaccountid",
   secret = "sshaccountpwd",
   class = NULL
