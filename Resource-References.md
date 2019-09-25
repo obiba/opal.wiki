@@ -37,7 +37,7 @@ To address these needs, the concept of a "reference to a resource" is introduced
 
 There is already a standard for describing the reference to a resource: [Uniform Resource Locator](https://en.wikipedia.org/wiki/URL), URL. This standard is flexible and robust enough (the Web is based on that) to define either a data or service resource location.
 
-This will make Opal more generic, from a data repository to a data hub, and will expand DataSHIELD analytic capabilities to large/complex data.
+This will make Opal more generic, from a data repository to a data trust party that connects data/computation resources providers with users in a controlled R/DataSHIELD environment. As such, this will expand R/DataSHIELD analytic capabilities to large/complex data.
 
 ## Rationale
 
