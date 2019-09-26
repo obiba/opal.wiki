@@ -89,7 +89,7 @@ The resource interface is rather minimalistic as it only needs to:
 | Property/Method | Description |
 | --------------- | ----------- |
 | `String: name`   | Unique name in the project where it is defined |
-| `String: format` | A (optional) data format name that can be used by R to interpret the format of the data described by the resource, see [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object) |
+| `String: format` | A (optional) data format name that can be used by R to interpret the data described by the resource, see [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object) |
 | `Credentials: getCredentials()` | Authentication info, see [Credentials](#credentials) |
 | `URL: toURL()` | Get resource as a URL |
 
