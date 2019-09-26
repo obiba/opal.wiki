@@ -89,7 +89,7 @@ The resource interface is rather minimalistic as it only needs to:
 | Property/Method | Description |
 | --------------- | ----------- |
 | `String: name`   | Unique name in the project where it is defined |
-| `String: type` | A (optional) type name that can be used by R to interpret the format of the data described by the resource, see [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object) |
+| `String: format` | A (optional) data format name that can be used by R to interpret the format of the data described by the resource, see [Coercing a Resource to a R Object](#coercing-a-resource-to-a-r-object) |
 | `Credentials: getCredentials()` | Authentication info, see [Credentials](#credentials) |
 | `URL: toURL()` | Get resource as a URL |
 
@@ -233,7 +233,8 @@ res <- structure(
     name = "NA19462.final.cram",
     url = "s3://1000genomes/1000G_2504_high_coverage/data/ERR3239775/NA19462.final.cram",
     identity = "awsaccountid",
-    secret = "awssecret"
+    secret = "awssecret",
+    format = "cram"
   ),
   class = c("resource", "cram")
 )
@@ -261,7 +262,7 @@ res <- structure(
     identity = "dbuser",
     secret = "dbpassword"
   ),
-  class = c("resource", "sqltable")
+  class = "resource"
 )
 
 # coerce the resource to a SQL table as a data.frame
@@ -372,7 +373,7 @@ res <- resourcer::newResource(
   name = "CNSIM1",
   url = "opal+https://opal-demo.obiba.org/ws/files/data/CNSIM1.csv"
   secret = "WTxCVpOy3dbNYwQbEAzQrPV2KZQFeQCa",
-  class = "csv"
+  format = "csv"
 )
 
 # coerce the csv file in the opal server to a data.frame
