@@ -101,8 +101,8 @@ The credentials that are supported are defined by the pair:
 
 | Property | Description |
 | -------- | ----------- |
-| `String: identity` | can be a user name or a account identifier and is optional (because the `secret` may be used to identify the requester) |
-| `String: secret` | can be a password or a token |
+| `String: identity` | can be a user name or a account identifier or a certificate PEM file path and is optional (because the `secret` may be used to identify the requester) |
+| `String: secret` | can be a password or a token or a private key PEM file path |
 
 #### Grouping Resources
 
