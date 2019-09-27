@@ -12,6 +12,7 @@
     * [Permissions](#permissions)
   * [Plugins](#plugins)
     * [Resource Factory Service](#resource-factory-service)
+    * [Common Resources Plugin](#common-resources-plugin)
   * [Web Services](#web-services)
     * [Resource Plugin Web Services](#resource-plugin-web-services)
     * [Project Resources Web Services](#project-resources-web-services)
@@ -151,12 +152,64 @@ Base types that will be implemented:
 
 #### Resource Factory Service
 
-The *Resource Plugin* is based on the *ResourceFactoryService* interface that is a builder of *Resource* objects.
+The *Resource Plugin* is based on the *ResourceFactoryService* interface that provides *ResourceFactory* instances that are builders of *Resource* objects.
 
-| Method | Description |
-| ------ | ----------- |
-| `JSONObject: getSchemaForm()` | Get the "schema form" object to generate the resource specific form in Opal UI (the concept of schema-form already exists in Opal, see *DatasourceService*) |
+| *ResourceFactoryService* Method | Description |
+| ------------------------------- | ----------- |
+| `List<ResourceFactory> getResourceFactories()` | Get the factories of resources (several can be defined in a single plugin) |
+
+The *ResourceFactory* class provides [schema-forms](http://schemaform.io/) so that UI can display a form for the resource parameters (the elements of the URL) and for the credentials (the concept of schema-form already exists in Opal, see *DatasourceService*).
+
+| *ResourceFactory* Method | Description |
+| ------------------------ | ----------- |
+| `JSONObject: getParametersSchemaForm()` | Get the "schema form" object to collect the resource parameters  |
+| `JSONObject: getCredentialsSchemaForm()` | Get the "schema form" object to collect the resource credentials |
 | `Resource: createResource(name, parameters, credentials)` | Factory method that creates a *Resource* object, the parameters being the result of the schema-form data capture |
+
+#### Common Resources Plugin
+
+Most common resources will be implemented in a *base* plugin. The structure of this plugin should be extensible, i.e. adding new resources should not require Java skills and compilation. Then resources definition will be based on conventions. For each resource type there will be a folder containing:
+
+* the parameters form (JSON file)
+* the credentials form (JSON file)
+* a javascript function that converts collected parameters and credentials into a resource object (JS file, can be executed by Java)
+* a properties file (with name, title, description and possibily other settings)
+
+These folders are discovered at runtime by the plugin's Java code.
+
+```
+<resource plugin folder>
+├── lib
+│   └── resource-plugin.jar
+├── resources
+│   |── file
+│   |   ├── credentials-form.json
+│   |   ├── parameters-form.json
+│   |   ├── settings.properties
+│   |   └── toResource.js
+│   |── mongodb
+│   |   ├── credentials-form.json
+│   |   ├── parameters-form.json
+│   |   ├── settings.properties
+│   |   └── toResource.js
+│   |── sql
+│   |   ├── credentials-form.json
+│   |   ├── parameters-form.json
+│   |   ├── settings.properties
+│   |   └── toResource.js
+│   └── ssh
+│       ├── credentials-form.json
+│       ├── parameters-form.json
+│       ├── settings.properties
+│       └── toResource.js
+├── plugin.properties
+└── site.properties
+```
+
+
+```
+${scheme}://${host}${port}${path}${query}
+```
 
 ### Web Services
 
@@ -393,7 +446,7 @@ res <- resourcer::newResource(
   secret = "sshaccountpwd"
 )
 
-# (this section is to done automatically when the package containing the resolver class is loaded) 
+# (this section is to done automatically when the package containing the resolver class is loaded)
 resourcer::registerResolver(SshResolver$new())
 
 # get ssh client from resource object
