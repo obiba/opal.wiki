@@ -206,11 +206,6 @@ These folders are discovered at runtime by the plugin's Java code.
 └── site.properties
 ```
 
-
-```
-${scheme}://${host}${port}${path}${query}
-```
-
 ### Web Services
 
 #### Resource Plugin Web Services
