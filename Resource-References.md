@@ -175,7 +175,7 @@ Most common resources will be implemented in a *base* plugin. The structure of t
 * a javascript function that converts collected parameters and credentials into a resource object (JS file, can be executed by Java)
 * a properties file (with name, title, description and possibily other settings)
 
-These folders are discovered at runtime by the plugin's Java code.
+These folders are discovered at runtime by the plugin's Java code which will make a *ResourceFactory* per resource folder.
 
 ```
 <resource plugin folder>
