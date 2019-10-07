@@ -174,6 +174,7 @@ Most common resources will be implemented in a *base* plugin. The structure of t
 * the credentials form (JSON file)
 * a javascript function that converts collected parameters and credentials into a resource object (JS file, can be executed by Java)
 * a properties file (with name, title, description and possibily other settings)
+* a R script to be executed prior the assignment of a new resource in the R server
 
 These folders are discovered at runtime by the plugin's Java code which will make a *ResourceFactory* per resource folder.
 
@@ -185,21 +186,25 @@ These folders are discovered at runtime by the plugin's Java code which will mak
 │   |── file
 │   |   ├── credentials-form.json
 │   |   ├── parameters-form.json
+│   |   ├── require.R
 │   |   ├── settings.properties
 │   |   └── toResource.js
 │   |── mongodb
 │   |   ├── credentials-form.json
 │   |   ├── parameters-form.json
+│   |   ├── require.R
 │   |   ├── settings.properties
 │   |   └── toResource.js
 │   |── sql
 │   |   ├── credentials-form.json
 │   |   ├── parameters-form.json
+│   |   ├── require.R
 │   |   ├── settings.properties
 │   |   └── toResource.js
 │   └── ssh
 │       ├── credentials-form.json
 │       ├── parameters-form.json
+│       ├── require.R
 │       ├── settings.properties
 │       └── toResource.js
 ├── plugin.properties
@@ -210,13 +215,18 @@ These folders are discovered at runtime by the plugin's Java code which will mak
 
 #### Resource Plugin Web Services
 
-Web services for the UI to get resource plugins details.
+Web services for the UI to get resource plugins details. These details include everything that is needed to build the UI:
+
+* name
+* title
+* description
+* parameters schema-form
+* credentials schema-form
 
 | REST | Description |
 | ---- | ----------- |
 | `GET /resource-plugins` | List the resource plugins |
 | `GET /resource-plugin/{p}` | Get a resource plugin |
-| `GET /resource-plugin/{p}/form` | Get the schema-form of a resource plugin |
 
 #### Project Resources Web Services
 
@@ -482,5 +492,5 @@ The `httr` package has a function for parsing URLs, [parse_url()](https://www.rd
 
 ## Unresolved Issues
 
-*This should highlight any issues that should be addressed in further specifications, and not problems with the specification itself; since any
-specification with problems cannot be approved.*
+* Explore what would be a [OpenCGA](http://docs.opencb.org/display/opencga) resource.
+* Specify what would be the resource's meta data: how to retrieve them, how to use them in a data catalog.
