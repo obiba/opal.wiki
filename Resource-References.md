@@ -421,7 +421,7 @@ resourcer::registerResolver(OpalResolver$new())      # opal+https
 # other resolvers
 resourcer::registerResolver(SshResolver$new())       # ssh or scp
 resourcer::registerResolver(LocalFileResolver$new()) # file
-resourcer::registerResolver(SqlTableResolver$new())  # mysql, mariadb or postgre
+resourcer::registerResolver(SqlTableResolver$new())  # mysql, mariadb or postgresql
 resourcer::registerResolver(S3Resolver$new())        # s3
 # etc.
 
