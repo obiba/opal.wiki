@@ -493,5 +493,6 @@ The `httr` package has a function for parsing URLs, [parse_url()](https://www.rd
 ## Unresolved Issues
 
 * Specify what would be the resource's meta data: how to retrieve them, how to use them in a data catalog.
+* Specify what would be the resource's identifiers (if it can be coerced to a data.frame)
 * Explore what would be a [OpenCGA](http://docs.opencb.org/display/opencga) resource.
 * Make a PR for [httr::authenticate to be applied to Presto R client](https://github.com/prestodb/RPresto/issues/83#issuecomment-453738386) (see also [this](https://github.com/prestodb/RPresto/issues/111))
